@@ -766,6 +766,146 @@
         .salt-list .salt-add{ padding:7px 10px; font-size:.8rem; }
         .toast{ font-size:.88rem; padding:12px 16px; }
       }
+
+      /* ---------- esgotado no catálogo ---------- */
+      .badge-out{
+        position:absolute; top:10px; right:10px; background:rgba(11,9,8,.88); color:#f0926b;
+        border:1px solid rgba(232,98,44,.55); font-size:.66rem; font-weight:800;
+        letter-spacing:.12em; text-transform:uppercase; padding:5px 9px; border-radius:6px;
+      }
+      .card.out .card-photo img{ filter:grayscale(.55) brightness(.78); }
+      .card-price.out{ color:#f0926b; font-family:var(--sans); font-weight:800; font-size:1.05rem; letter-spacing:.02em; }
+      .card.out .view-btn{ background:var(--panel-2); color:var(--muted); }
+      .card.out .view-btn:hover{ background:var(--panel-2); color:var(--ink-dim); }
+      .size-opt:disabled{ opacity:.55; cursor:not-allowed; }
+      .size-opt:disabled:hover{ border-color:var(--line); }
+      .size-opt.out span{ color:#f0926b; }
+      .pmodal-add:disabled{ background:var(--panel-2); color:var(--muted); cursor:not-allowed; }
+      .pmodal-add:disabled:hover{ background:var(--panel-2); }
+      .stepper button:disabled{ opacity:.35; cursor:not-allowed; }
+      .salt-add:disabled{ border-color:var(--line); color:var(--muted); background:transparent; cursor:not-allowed; }
+      .salt-add:disabled:hover{ background:transparent; color:var(--muted); transform:none; }
+
+      /* ---------- área do administrador ---------- */
+      .foot-admin-link{
+        background:none; border:0; color:var(--muted); font-size:.84rem; font-weight:600;
+        padding:4px 2px; min-height:2rem; text-decoration:none; cursor:pointer;
+      }
+      .foot-admin-link:hover{ color:var(--ember); text-decoration:underline; }
+      .admin-overlay{
+        position:fixed; inset:0; background:rgba(5,4,3,.78); z-index:150;
+        display:none; align-items:center; justify-content:center; padding:18px;
+      }
+      .admin-overlay.open{ display:flex; animation:overlayIn .28s ease both; }
+      .admin-shell{
+        background:var(--bg-2); border:1px solid var(--line); border-radius:18px;
+        width:min(1020px, 100%); max-height:94svh; display:flex; flex-direction:column; overflow:hidden;
+      }
+      .admin-overlay.open .admin-shell{ animation:pmodalIn .38s cubic-bezier(.22,1,.36,1) both; }
+      .admin-head{
+        display:flex; align-items:flex-start; gap:14px; padding:20px 24px 16px;
+        border-bottom:1px solid var(--line-soft); flex:none;
+      }
+      .admin-kicker{ font-size:.68rem; font-weight:700; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); }
+      .admin-head h2{ font-family:var(--serif); font-weight:900; font-size:1.7rem; line-height:1.05; margin:4px 0 0; }
+      .admin-head h2 em{ font-style:italic; font-weight:600; color:var(--ember); }
+      .admin-close{
+        margin-left:auto; background:var(--panel); border:1px solid var(--line); color:var(--ink);
+        width:42px; height:42px; border-radius:10px; font-size:1.05rem; line-height:1; flex:none;
+      }
+      .admin-scroll{ overflow-y:auto; padding:20px 24px 24px; flex:1; min-height:0; }
+      .admin-login{ max-width:440px; margin:8px auto 0; }
+      .admin-login-sub{ color:var(--ink-dim); margin:0 0 18px; font-size:.96rem; }
+      .admin-test-note{
+        background:rgba(217,164,65,.1); border:1px solid rgba(217,164,65,.4); color:#ecd9ac;
+        border-radius:10px; padding:12px 14px; font-size:.86rem; line-height:1.55; margin:0 0 14px;
+      }
+      .admin-test-note b{ color:var(--ink); }
+      .admin-banner{
+        background:rgba(217,164,65,.1); border:1px solid rgba(217,164,65,.4); color:#ecd9ac;
+        border-radius:12px; padding:13px 16px; font-size:.9rem; line-height:1.55; margin-bottom:16px;
+      }
+      .admin-banner b{ color:var(--ink); }
+      .admin-alert{
+        background:rgba(232,98,44,.1); border:1px solid rgba(232,98,44,.45); color:#f3c4ae;
+        border-radius:12px; padding:12px 16px; font-size:.9rem; line-height:1.55; margin-bottom:16px;
+      }
+      .admin-alert b{ color:var(--ink); }
+      .admin-tools{ display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center; margin-bottom:18px; }
+      .admin-search{ flex:1 1 260px; max-width:440px; }
+      .admin-stats{ color:var(--muted); font-size:.88rem; font-weight:600; }
+      .admin-primary{
+        background:var(--ember); color:#fff; border:0; border-radius:10px; font-weight:800;
+        font-size:.95rem; padding:12px 20px; min-height:48px;
+        transition:background .15s ease, transform .1s ease;
+      }
+      .admin-primary:hover{ background:var(--ember-dark); }
+      .admin-primary:active{ transform:scale(.97); }
+      .admin-ghost{
+        background:transparent; color:var(--ink-dim); border:1px solid var(--line); border-radius:10px;
+        font-weight:700; font-size:.88rem; padding:10px 14px; min-height:44px;
+      }
+      .admin-ghost:hover{ color:var(--ink); border-color:var(--muted); }
+      .admin-ghost.armed{ border-color:var(--ember); color:#f0926b; }
+      .admin-list{ display:flex; flex-direction:column; gap:14px; }
+      .adm-prod{ border:1px solid var(--line-soft); border-radius:14px; background:var(--panel); padding:14px 16px 8px; }
+      .adm-prod-head{ display:flex; align-items:center; gap:12px; padding-bottom:10px; border-bottom:1px solid var(--line-soft); }
+      .adm-prod-head img{ width:46px; height:56px; object-fit:contain; background:var(--paper); border-radius:8px; padding:3px; flex:none; }
+      .adm-prod-info{ flex:1; min-width:0; }
+      .adm-prod-info b{ display:block; font-family:var(--serif); font-size:1.08rem; line-height:1.2; }
+      .adm-prod-info span{ color:var(--muted); font-size:.8rem; }
+      .adm-prod-toggle{
+        background:transparent; border:1px solid var(--line); color:var(--ink-dim); border-radius:8px;
+        font-weight:700; font-size:.8rem; padding:8px 11px; min-height:38px; flex:none;
+      }
+      .adm-prod-toggle:hover{ color:var(--ink); border-color:var(--muted); }
+      .adm-vrow{
+        display:grid; grid-template-columns:118px minmax(120px, 1fr) minmax(110px, .8fr) auto;
+        gap:12px; align-items:end; padding:11px 0; border-bottom:1px solid var(--line-soft);
+      }
+      .adm-vrow:last-child{ border-bottom:0; }
+      .adm-vsize b{ display:block; font-size:1rem; margin-bottom:5px; }
+      .adm-pill{ display:inline-block; font-size:.68rem; font-weight:800; letter-spacing:.03em; padding:3px 8px; border-radius:999px; white-space:nowrap; }
+      .adm-pill.ok{ background:rgba(31,170,85,.15); color:#8fd6a8; }
+      .adm-pill.low{ background:rgba(217,164,65,.16); color:var(--gold); }
+      .adm-pill.out{ background:rgba(232,98,44,.16); color:#f0926b; }
+      .adm-field{ display:block; }
+      .adm-field > span{ display:block; font-size:.7rem; font-weight:700; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin-bottom:5px; }
+      .adm-field input{
+        width:100%; background:var(--bg-2); border:1px solid var(--line); border-radius:9px;
+        color:var(--ink); font-size:1rem; padding:10px 12px; min-height:44px; outline:none;
+      }
+      .adm-field input:focus{ border-color:var(--ember); }
+      .adm-field input.invalid{ border-color:var(--ember); background:rgba(232,98,44,.08); }
+      .adm-out-btn{
+        background:transparent; border:1px solid var(--ember); color:var(--ember); border-radius:8px;
+        font-weight:700; font-size:.82rem; padding:9px 13px; min-height:44px; white-space:nowrap;
+      }
+      .adm-out-btn:hover{ background:rgba(232,98,44,.12); }
+      .adm-vrow.is-out .adm-out-btn{ border-color:var(--line); color:var(--ink-dim); }
+      .adm-empty{ color:var(--muted); text-align:center; padding:26px 0; }
+      .admin-savebar[hidden]{ display:none; }
+      .admin-savebar{
+        flex:none; display:flex; flex-wrap:wrap; gap:10px; align-items:center;
+        border-top:1px solid var(--line); background:var(--bg-2);
+        padding:14px 24px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+      }
+      .admin-save-msg{ flex:1 1 200px; font-size:.88rem; color:#8fd6a8; font-weight:600; }
+      .admin-save-msg.err{ color:#f0926b; }
+      @media (max-width: 700px){
+        .admin-overlay{ padding:0; align-items:stretch; }
+        .admin-shell{ border-radius:0; border:0; max-height:none; height:100dvh; width:100%; }
+        .admin-head{ padding:16px 16px 12px; }
+        .admin-head h2{ font-size:1.4rem; }
+        .admin-scroll{ padding:16px 16px 20px; }
+        .adm-vrow{ grid-template-columns:1fr 1fr; gap:10px; }
+        .adm-vsize{ grid-column:1 / -1; display:flex; align-items:center; gap:10px; }
+        .adm-vsize b{ margin-bottom:0; }
+        .adm-out-btn{ grid-column:1 / -1; }
+        .adm-prod-head{ flex-wrap:wrap; }
+        .admin-savebar{ padding:12px 16px calc(12px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .admin-save-msg{ flex-basis:100%; order:-1; }
+      }
     </style>
   </head>
   <body>
@@ -1000,6 +1140,7 @@
         <div class="foot-base">
           <span>INDÚSTRIA E COMÉRCIO DE ALIMENTOS JANUÁRIA LTDA · CNPJ 07.370.283/0001-02 · Tempero Comilão · Januária, MG</span>
           <span>Pedidos pelo WhatsApp — confirmação e pagamento com nosso atendimento.</span>
+          <button type="button" class="foot-admin-link" id="openAdmin">Área do administrador</button>
         </div>
       </div>
     </footer>
@@ -1319,6 +1460,61 @@
       </div>
     </div>
 
+    <!-- ÁREA DO ADMINISTRADOR — estoque e preços -->
+    <div class="admin-overlay" id="adminOverlay" role="dialog" aria-modal="true" aria-label="Área do administrador">
+      <div class="admin-shell">
+        <div class="admin-head">
+          <div>
+            <span class="admin-kicker">Tempero Comilão · Administração</span>
+            <h2>Painel do <em>administrador</em></h2>
+          </div>
+          <button class="admin-close" id="adminClose" type="button" aria-label="Fechar painel do administrador">✕</button>
+        </div>
+
+        <div class="admin-scroll">
+          <!-- LOGIN -->
+          <div class="admin-login" id="adminLogin">
+            <p class="admin-login-sub">Acesso restrito: controle de estoque e preços de todos os tamanhos do catálogo.</p>
+            <form id="adminLoginForm" novalidate>
+              <div class="field">
+                <label for="admEmail">E-mail do administrador</label>
+                <input type="email" id="admEmail" autocomplete="username" value="contato.adhauss@gmail.com" />
+              </div>
+              <div class="field">
+                <label for="admPass">Senha</label>
+                <input type="password" id="admPass" autocomplete="current-password" placeholder="Sua senha" />
+              </div>
+              <p class="admin-test-note"><b>Modo de teste:</b> o projeto Supabase ainda não foi criado, então este login é só local — confira o e-mail do administrador e use qualquer senha para entrar e testar o painel. Quando o Supabase for ligado, a senha passa a ser a da conta cadastrada lá e o estoque vale para todos os clientes.</p>
+              <p class="form-err" id="adminLoginErr"></p>
+              <button class="admin-primary" type="submit" style="width:100%">Entrar no painel</button>
+            </form>
+          </div>
+
+          <!-- PAINEL -->
+          <div class="admin-panel" id="adminPanel" hidden>
+            <div class="admin-banner"><b>Modo de teste — Supabase ainda não ligado.</b> Os preços e o estoque que você salvar aqui ficam guardados <b>só neste navegador</b> e valem só nele. Quando o projeto Supabase for criado e ligado ao site, o painel passa a salvar no banco de dados e o catálogo reflete o estoque para todos os clientes.</div>
+            <div class="admin-alert" id="adminLowAlert" hidden></div>
+            <div class="admin-tools">
+              <div class="search-box admin-search">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                <input type="search" id="adminSearch" placeholder="Buscar produto… (ex.: açafrão, sal e alho)" aria-label="Buscar produto no painel" />
+              </div>
+              <span class="admin-stats" id="adminStats"></span>
+            </div>
+            <p style="color:var(--muted); font-size:.86rem; margin:0 0 14px">Estoque por tamanho: cada gramagem tem preço e quantidade próprios. Deixe o estoque <b>vazio</b> para “sem controle” (sempre disponível); com <b>0</b> ou pelo botão <b>Esgotar</b>, o tamanho aparece como esgotado no site e não entra no carrinho.</p>
+            <div class="admin-list" id="adminList"></div>
+          </div>
+        </div>
+
+        <div class="admin-savebar" id="adminSavebar" hidden>
+          <span class="admin-save-msg" id="adminSaveMsg" role="status"></span>
+          <button type="button" class="admin-ghost" id="adminReset">Restaurar catálogo original</button>
+          <button type="button" class="admin-ghost" id="adminLogout">Sair</button>
+          <button type="button" class="admin-primary" id="adminSave">Salvar alterações</button>
+        </div>
+      </div>
+    </div>
+
     <div class="toast" id="toast" role="status"></div>
 
     <script>
@@ -1401,6 +1597,148 @@
       ];
       var BY_ID = {};
       PRODUCTS.forEach(function (p) { BY_ID[p.id] = p; });
+
+      /* ================================================================
+         ESTOQUE E PREÇOS — camada de dados do painel do administrador
+         ----------------------------------------------------------------
+         Modelo (espelha as tabelas do Supabase):
+           produtos  (id, nome, categoria, descricao, ativo)
+           variantes (id, produto_id, tamanho, preco, estoque, esgotado)
+         O estoque é POR TAMANHO: cada variante (produto + gramagem) tem
+         preço e quantidade próprios. estoque = null significa "sem
+         controle" (sempre disponível); estoque = 0 ou esgotado = true
+         tira o tamanho do ar no catálogo.
+
+         COMO LIGAR O SUPABASE (quando o projeto for criado):
+           1. Criar o projeto em supabase.com e rodar o SQL:
+                create table produtos (
+                  id text primary key, nome text not null,
+                  categoria text, descricao text,
+                  ativo boolean not null default true
+                );
+                create table variantes (
+                  id text primary key,
+                  produto_id text not null references produtos(id),
+                  tamanho text not null,
+                  preco numeric(10,2) not null,
+                  estoque integer,
+                  esgotado boolean not null default false
+                );
+           2. Popular as tabelas com os produtos do catálogo (os ids das
+              variantes são os mesmos ids usados neste site).
+           3. Criar o usuário administrador no Supabase Auth com o e-mail
+              ADMIN_EMAIL abaixo, e políticas RLS: leitura pública das
+              variantes; escrita só para o usuário administrador.
+           4. Preencher SUPABASE_URL e SUPABASE_ANON_KEY abaixo.
+           Com a configuração preenchida, o login usa o Supabase Auth e
+           leitura/escrita usam as tabelas acima (funções sb*). Sem
+           configuração, o painel roda em MODO DE TESTE: os dados ficam
+           salvos só neste navegador (localStorage).
+         ================================================================ */
+      var SUPABASE_URL = "";        /* ex.: "https://xxxxx.supabase.co" */
+      var SUPABASE_ANON_KEY = "";   /* chave pública (anon) do projeto */
+      var ADMIN_EMAIL = "contato.adhauss@gmail.com";
+      var LOW_STOCK_LIMIT = 5;      /* até 5 un. = alerta de estoque baixo */
+      var INV_STORAGE_KEY = "tc-inventario-v1";
+
+      function supabaseConfigured() { return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
+
+      /* inventory: { [varianteId]: { price:Number, stock:Number|null, out:Boolean } } */
+      var inventory = {};
+      function invLoadLocal() {
+        try {
+          var raw = localStorage.getItem(INV_STORAGE_KEY);
+          if (!raw) return;
+          var data = JSON.parse(raw);
+          if (data && data.variants) inventory = data.variants;
+        } catch (e) { /* navegador sem storage: painel segue em memória */ }
+      }
+      function invSaveLocal() {
+        try {
+          localStorage.setItem(INV_STORAGE_KEY, JSON.stringify({ variants: inventory, updatedAt: new Date().toISOString() }));
+        } catch (e) { /* sem storage: vale só nesta sessão */ }
+      }
+      function invClearLocal() {
+        try { localStorage.removeItem(INV_STORAGE_KEY); } catch (e) {}
+      }
+      function invGet(p) {
+        var base = (p.basePrice !== undefined ? p.basePrice : p.price);
+        var r = inventory[p.id];
+        if (!r) return { price: base, stock: null, out: false };
+        return {
+          price: (typeof r.price === "number" && !isNaN(r.price)) ? r.price : base,
+          stock: (r.stock === null || r.stock === undefined) ? null : Math.max(0, Math.floor(Number(r.stock)) || 0),
+          out: !!r.out
+        };
+      }
+      function variantOut(p) { var r = invGet(p); return r.out || r.stock === 0; }
+      function variantStock(p) { return invGet(p).stock; }
+      function groupOut(g) { return g.variants.every(function (v) { return variantOut(v); }); }
+      function groupAvailMin(g) {
+        var av = g.variants.filter(function (v) { return !variantOut(v); });
+        var list = av.length ? av : g.variants;
+        return Math.min.apply(null, list.map(function (v) { return v.price; }));
+      }
+
+      /* --- Supabase (REST + Auth): só roda com a configuração preenchida --- */
+      function sbProdutoId(p) { return p.id.replace(/-[^-]+$/, ""); }
+      function sbFetchInventory() {
+        return fetch(SUPABASE_URL + "/rest/v1/variantes?select=id,preco,estoque,esgotado", {
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY }
+        }).then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (rows) {
+            if (!rows) return null;
+            var map = {};
+            rows.forEach(function (row) {
+              map[row.id] = {
+                price: Number(row.preco),
+                stock: (row.estoque === null || row.estoque === undefined) ? null : Number(row.estoque),
+                out: !!row.esgotado
+              };
+            });
+            return map;
+          })
+          .catch(function () { return null; });
+      }
+      function sbPushInventory() {
+        if (!supabaseConfigured()) return Promise.resolve(false);
+        var rows = PRODUCTS.map(function (p) {
+          var r = invGet(p);
+          return { id: p.id, produto_id: sbProdutoId(p), tamanho: p.size, preco: r.price, estoque: r.stock, esgotado: r.out };
+        });
+        return fetch(SUPABASE_URL + "/rest/v1/variantes", {
+          method: "POST",
+          headers: {
+            apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY,
+            "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
+          },
+          body: JSON.stringify(rows)
+        }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      }
+      function sbSignIn(email, password) {
+        return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ email: email, password: password })
+        }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+      }
+      function invPersist() {
+        invSaveLocal();
+        if (supabaseConfigured()) sbPushInventory();
+      }
+
+      /* Aplica o que já estiver salvo: preços entram antes de montar os
+         grupos, então cards, pop-up, carrinho e WhatsApp já nascem certos. */
+      PRODUCTS.forEach(function (p) { p.basePrice = p.price; });
+      invLoadLocal();
+      PRODUCTS.forEach(function (p) { p.price = invGet(p).price; });
+      if (supabaseConfigured()) {
+        sbFetchInventory().then(function (remote) {
+          if (!remote) return;
+          inventory = remote;
+          if (typeof applyInventoryToCatalog === "function") applyInventoryToCatalog();
+        });
+      }
 
       /* Fotos em padrão premium (produto ambientado, como nas referências enviadas pela loja) */
       var COVER_PHOTOS = {
@@ -1535,13 +1873,17 @@
         var sizeLine = multi
           ? g.variants.map(function (v) { return v.size; }).join(" · ")
           : "Pacote de " + p.size;
-        var priceLine = multi
-          ? '<div class="card-price"><small style="display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:3px">a partir de</small>' + fmt(g.minPrice) + '</div>'
+        var allOut = groupOut(g);
+        var priceLine = allOut
+          ? '<div class="card-price out">Esgotado</div>'
+          : multi
+          ? '<div class="card-price"><small style="display:block; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; margin-bottom:3px">a partir de</small>' + fmt(groupAvailMin(g)) + '</div>'
           : '<div class="card-price">' + fmt(p.price) + ' <small>/ un.</small></div>';
         return '' +
-        '<article class="card" data-group="' + g.name + '">' +
+        '<article class="card' + (allOut ? ' out' : '') + '" data-group="' + g.name + '">' +
           '<div class="card-photo" data-open-product="' + g.name + '" role="button" tabindex="0" aria-label="Ver detalhes de ' + g.name + '">' +
             (g.top ? '<span class="badge-top">Mais vendido</span>' : '') +
+            (allOut ? '<span class="badge-out">Esgotado</span>' : '') +
             '<img class="' + (isCover(p) ? 'cover' : '') + '" src="' + imgSrc(p) + '" alt="Embalagem de ' + g.name + ' ' + p.size + ' Tempero Comilão" loading="lazy" />' +
             (multi ? '<span class="sizes-badge">' + g.variants.length + ' tamanhos</span>' : '') +
             '<span class="photo-hint">Ver produto</span>' +
@@ -1553,7 +1895,7 @@
             '<p class="card-desc">' + g.desc + '</p>' +
             '<div class="card-foot">' +
               priceLine +
-              '<button type="button" class="view-btn" data-open-product="' + g.name + '">' + (multi ? 'Escolher tamanho' : 'Ver produto') + '</button>' +
+              '<button type="button" class="view-btn" data-open-product="' + g.name + '">' + (allOut ? 'Esgotado' : (multi ? 'Escolher tamanho' : 'Ver produto')) + '</button>' +
             '</div>' +
           '</div>' +
         '</article>';
@@ -1616,6 +1958,7 @@
         if (name === "product") closeProductUI();
         else if (name === "cart") closeCartUI();
         else if (name === "legal") closeLegalUI();
+        else if (name === "admin") closeAdminUI();
       }
       window.addEventListener("popstate", function () {
         var top = overlayStack.pop();
@@ -1643,17 +1986,30 @@
       function pmRenderSizes() {
         var box = document.getElementById("pmSizes");
         box.innerHTML = pmState.group.variants.map(function (v) {
-          return '<button type="button" class="size-opt' + (v === pmState.variant ? ' on' : '') + '" data-size-id="' + v.id + '"><b>' + v.size + '</b><span>' + fmt(v.price) + '</span></button>';
+          var out = variantOut(v);
+          return '<button type="button" class="size-opt' + (v === pmState.variant ? ' on' : '') + (out ? ' out' : '') + '" data-size-id="' + v.id + '"' + (out ? ' disabled aria-disabled="true"' : '') + '><b>' + v.size + '</b><span>' + (out ? 'Esgotado' : fmt(v.price)) + '</span></button>';
         }).join("");
         document.getElementById("pmSizeLabel").textContent = pmState.group.variants.length > 1 ? "Escolha o tamanho" : "Tamanho";
       }
       function pmRenderBuy() {
         var v = pmState.variant;
+        var out = variantOut(v);
+        var st = variantStock(v);
+        var max = st !== null ? st : 99;
+        if (out) pmState.qty = 1;
+        else if (pmState.qty > max) pmState.qty = Math.max(1, max);
         document.getElementById("pmPrice").textContent = fmt(v.price * pmState.qty);
-        document.getElementById("pmUnit").textContent = pmState.qty > 1
-          ? fmt(v.price) + " / un. · " + v.size
-          : "pacote de " + v.size;
+        var unit = document.getElementById("pmUnit");
+        if (out) unit.textContent = "tamanho esgotado no momento";
+        else if (pmState.qty > 1) unit.textContent = fmt(v.price) + " / un. · " + v.size + (st !== null && st <= LOW_STOCK_LIMIT ? " · restam só " + st : "");
+        else unit.textContent = "pacote de " + v.size + (st !== null && st <= LOW_STOCK_LIMIT ? " · restam só " + st + " em estoque" : "");
         document.getElementById("pmQty").textContent = pmState.qty;
+        var add = document.getElementById("pmAdd");
+        add.disabled = out;
+        if (out) add.textContent = "Esgotado";
+        else if (!add.classList.contains("added")) add.textContent = "Adicionar ao carrinho";
+        document.getElementById("pmInc").disabled = out || pmState.qty >= max;
+        document.getElementById("pmDec").disabled = out || pmState.qty <= 1;
       }
       function pmSelectVariant(id) {
         pmState.variant = BY_ID[id];
@@ -1676,7 +2032,8 @@
         pmState.lastFocus = trigger || document.activeElement;
         document.getElementById("pmCat").textContent = CAT_LABEL[g.cat];
         document.getElementById("pmName").textContent = g.name;
-        pmSelectVariant(g.main.id);
+        var firstAvail = g.variants.filter(function (v) { return !variantOut(v); })[0];
+        pmSelectVariant((firstAvail || g.main).id);
         pmOverlay.classList.add("open");
         document.body.style.overflow = "hidden";
         overlayOpened("product");
@@ -1699,7 +2056,9 @@
         if (b) pmSetPhoto(b.getAttribute("data-src"), pmState.variant);
       });
       document.getElementById("pmInc").addEventListener("click", function () {
-        if (pmState.qty < 99) pmState.qty++;
+        var st = variantStock(pmState.variant);
+        var max = st !== null ? st : 99;
+        if (!variantOut(pmState.variant) && pmState.qty < max) pmState.qty++;
         pmRenderBuy();
       });
       document.getElementById("pmDec").addEventListener("click", function () {
@@ -1708,6 +2067,7 @@
       });
       document.getElementById("pmAdd").addEventListener("click", function () {
         var btn = this;
+        if (variantOut(pmState.variant)) return;
         addToCart(pmState.variant.id, pmState.qty);
         btn.classList.add("added");
         var old = btn.textContent;
@@ -1744,9 +2104,28 @@
       function cartSubtotal() { return cartIds().reduce(function (s, id) { return s + BY_ID[id].price * cart[id]; }, 0); }
 
       function addToCart(id, qty) {
-        cart[id] = (cart[id] || 0) + qty;
+        var p = BY_ID[id];
+        if (!p) return;
+        if (variantOut(p)) {
+          showToast(p.name + " " + p.size + " está esgotado no momento", false);
+          return;
+        }
+        var st = variantStock(p);
+        var cur = cart[id] || 0;
+        if (st !== null && cur + qty > st) {
+          qty = st - cur;
+          if (qty <= 0) {
+            showToast("Você já pegou as " + st + " un. que temos de " + p.name + " " + p.size, false);
+            return;
+          }
+          showToast("Só restam " + st + " un. de " + p.name + " " + p.size + " — ajustei a quantidade", false);
+          cart[id] = cur + qty;
+          renderCart();
+          return;
+        }
+        cart[id] = cur + qty;
         renderCart();
-        showToast(BY_ID[id].name + " adicionado ao carrinho", true);
+        showToast(p.name + " adicionado ao carrinho", true);
       }
 
       /* Linha Premium: botões de adicionar dos sais de parrilha */
@@ -1760,6 +2139,11 @@
         });
       });
       function setQty(id, qty) {
+        var st = variantStock(BY_ID[id]);
+        if (st !== null && qty > st) {
+          qty = st;
+          showToast("Estoque máximo de " + BY_ID[id].name + " " + BY_ID[id].size + ": " + st + " un.", false);
+        }
         if (qty <= 0) delete cart[id]; else cart[id] = qty;
         renderCart();
       }
@@ -1799,12 +2183,12 @@
         var score = {};
         cartIds().forEach(function (id) {
           (BY_ID[id].pairs || []).forEach(function (pid) {
-            if (!inCart[pid]) score[pid] = (score[pid] || 0) + 1;
+            if (!inCart[pid] && BY_ID[pid] && !variantOut(BY_ID[pid])) score[pid] = (score[pid] || 0) + 1;
           });
         });
         var ids = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; });
         if (!ids.length) {
-          ids = PRODUCTS.filter(function (p) { return p.top && !inCart[p.id]; }).map(function (p) { return p.id; });
+          ids = PRODUCTS.filter(function (p) { return p.top && !inCart[p.id] && !variantOut(p); }).map(function (p) { return p.id; });
         }
         return ids.slice(0, 4);
       }
@@ -2273,6 +2657,289 @@
         }, 60);
       })();
 
+      /* ---------- Linha Premium: preço e esgotado vindos do estoque ---------- */
+      function refreshPremium() {
+        document.querySelectorAll("[data-padd]").forEach(function (btn) {
+          var p = BY_ID[btn.getAttribute("data-padd")];
+          if (!p) return;
+          var li = btn.closest("li");
+          var priceEl = li ? li.querySelector(".sl-price") : null;
+          if (priceEl) priceEl.textContent = fmt(p.price);
+          var out = variantOut(p);
+          btn.disabled = out;
+          if (out) btn.textContent = "Esgotado";
+          else if (!btn.classList.contains("added")) btn.textContent = "+ Adicionar";
+        });
+      }
+
+      /* Depois de salvar no painel: reaplica preços, redesenha o catálogo
+         e tira do carrinho o que esgotou (ou passa do estoque). */
+      function pruneCart() {
+        var changed = false;
+        cartIds().forEach(function (id) {
+          var p = BY_ID[id];
+          if (!p || variantOut(p)) { delete cart[id]; changed = true; return; }
+          var st = variantStock(p);
+          if (st !== null && cart[id] > st) { cart[id] = st; changed = true; }
+        });
+        if (changed) renderCart();
+      }
+      function applyInventoryToCatalog() {
+        PRODUCTS.forEach(function (p) { p.price = invGet(p).price; });
+        topGrid.innerHTML = GROUPS.filter(function (g) { return g.top; }).map(cardHTML).join("");
+        renderCatalog();
+        refreshPremium();
+        pruneCart();
+        renderCart();
+        if (pmOverlay.classList.contains("open") && pmState.group) { pmRenderSizes(); pmRenderBuy(); }
+      }
+
+      /* ================================================================
+         PAINEL DO ADMINISTRADOR — login, estoque e preços por tamanho
+         ================================================================ */
+      var adminOverlay = document.getElementById("adminOverlay");
+      var adminLoginView = document.getElementById("adminLogin");
+      var adminPanelView = document.getElementById("adminPanel");
+      var adminSavebar = document.getElementById("adminSavebar");
+      var adminListEl = document.getElementById("adminList");
+      var adminStatsEl = document.getElementById("adminStats");
+      var adminLowAlert = document.getElementById("adminLowAlert");
+      var adminSaveMsg = document.getElementById("adminSaveMsg");
+      var adminSearchInput = document.getElementById("adminSearch");
+      var adminAuthed = false;
+      var adminLastFocus = null;
+      var adminDraft = null; /* { varianteId: {price, stock, out} } — edição em andamento */
+      var adminSearchTerm = "";
+
+      function buildDraft() {
+        adminDraft = {};
+        PRODUCTS.forEach(function (p) { adminDraft[p.id] = invGet(p); });
+      }
+      function admStatusOf(d) {
+        if (d.out || d.stock === 0) return { cls: "out", label: "Esgotado" };
+        if (d.stock !== null && d.stock <= LOW_STOCK_LIMIT) return { cls: "low", label: "Baixo · " + d.stock + " un." };
+        return { cls: "ok", label: d.stock === null ? "Disponível" : "Em estoque · " + d.stock };
+      }
+      function admPriceStr(v) { return Number(v).toFixed(2).replace(".", ","); }
+      function parsePrice(str) {
+        if (str === null || str === undefined) return NaN;
+        var s = String(str).replace(/[R$\s]/g, "");
+        if (!s) return NaN;
+        if (s.indexOf(",") !== -1) s = s.replace(/\./g, "").replace(",", ".");
+        var n = parseFloat(s);
+        return isNaN(n) ? NaN : Math.round(n * 100) / 100;
+      }
+      function renderAdminSummary() {
+        var outs = 0;
+        var lows = [];
+        PRODUCTS.forEach(function (p) {
+          var d = adminDraft[p.id];
+          if (!d) return;
+          if (d.out || d.stock === 0) outs++;
+          else if (d.stock !== null && d.stock <= LOW_STOCK_LIMIT) lows.push(p.name + " " + p.size + " — restam " + d.stock);
+        });
+        adminStatsEl.textContent = GROUPS.length + " produtos · " + PRODUCTS.length + " tamanhos · " + outs + " esgotado(s) · " + lows.length + " com estoque baixo";
+        if (lows.length) {
+          adminLowAlert.hidden = false;
+          adminLowAlert.innerHTML = "<b>Estoque baixo (até " + LOW_STOCK_LIMIT + " un.):</b> " + lows.join(" · ");
+        } else {
+          adminLowAlert.hidden = true;
+          adminLowAlert.innerHTML = "";
+        }
+      }
+      function renderAdminList() {
+        if (!adminDraft) buildDraft();
+        var q = adminSearchTerm;
+        var html = "";
+        GROUPS.forEach(function (g) {
+          if (q && g.name.toLowerCase().indexOf(q) === -1) return;
+          var allOut = g.variants.every(function (v) { var d = adminDraft[v.id]; return d.out || d.stock === 0; });
+          html += '<div class="adm-prod">' +
+            '<div class="adm-prod-head">' +
+              '<img src="' + imgSrc(g.main) + '" alt="" loading="lazy" />' +
+              '<div class="adm-prod-info"><b>' + g.name + '</b><span>' + CAT_LABEL[g.cat] + ' · ' + g.variants.length + (g.variants.length > 1 ? ' tamanhos' : ' tamanho') + '</span></div>' +
+              '<button type="button" class="adm-prod-toggle" data-prod-toggle="' + g.name + '">' + (allOut ? 'Reativar produto' : 'Marcar produto esgotado') + '</button>' +
+            '</div>' +
+            g.variants.map(function (v) {
+              var d = adminDraft[v.id];
+              var s = admStatusOf(d);
+              var isOut = d.out || d.stock === 0;
+              return '<div class="adm-vrow' + (isOut ? ' is-out' : '') + '" data-vrow="' + v.id + '">' +
+                '<div class="adm-vsize"><b>' + v.size + '</b><span class="adm-pill ' + s.cls + '" data-pill>' + s.label + '</span></div>' +
+                '<label class="adm-field"><span>Preço (R$)</span><input type="text" inputmode="decimal" class="adm-price" value="' + admPriceStr(d.price) + '" aria-label="Preço de ' + g.name + ' ' + v.size + '" /></label>' +
+                '<label class="adm-field"><span>Estoque (un.)</span><input type="number" min="0" step="1" inputmode="numeric" class="adm-stock" value="' + (d.stock === null ? '' : d.stock) + '" placeholder="—" aria-label="Estoque de ' + g.name + ' ' + v.size + '" /></label>' +
+                '<button type="button" class="adm-out-btn" data-out-toggle="' + v.id + '">' + (isOut ? 'Reativar' : 'Esgotar') + '</button>' +
+              '</div>';
+            }).join("") +
+          '</div>';
+        });
+        adminListEl.innerHTML = html || '<p class="adm-empty">Nenhum produto encontrado com essa busca.</p>';
+        renderAdminSummary();
+      }
+      function refreshAdminRow(row, d) {
+        var s = admStatusOf(d);
+        var pill = row.querySelector("[data-pill]");
+        if (pill) { pill.className = "adm-pill " + s.cls; pill.textContent = s.label; }
+        var isOut = d.out || d.stock === 0;
+        row.classList.toggle("is-out", isOut);
+        var btn = row.querySelector("[data-out-toggle]");
+        if (btn) btn.textContent = isOut ? "Reativar" : "Esgotar";
+      }
+      adminListEl.addEventListener("input", function (e) {
+        var row = e.target.closest("[data-vrow]");
+        if (!row || !adminDraft) return;
+        var d = adminDraft[row.getAttribute("data-vrow")];
+        if (!d) return;
+        if (e.target.classList.contains("adm-stock")) {
+          var raw = e.target.value.trim();
+          d.stock = raw === "" ? null : Math.max(0, parseInt(raw, 10) || 0);
+          refreshAdminRow(row, d);
+          renderAdminSummary();
+        }
+        if (e.target.classList.contains("adm-price")) {
+          var val = parsePrice(e.target.value);
+          if (isNaN(val) || val < 0) e.target.classList.add("invalid");
+          else { e.target.classList.remove("invalid"); d.price = val; }
+        }
+      });
+      adminListEl.addEventListener("click", function (e) {
+        if (!adminDraft) return;
+        var ot = e.target.closest("[data-out-toggle]");
+        if (ot) {
+          var d = adminDraft[ot.getAttribute("data-out-toggle")];
+          if (!d) return;
+          if (d.out || d.stock === 0) { d.out = false; if (d.stock === 0) d.stock = null; }
+          else d.out = true;
+          renderAdminList();
+          return;
+        }
+        var pt = e.target.closest("[data-prod-toggle]");
+        if (pt) {
+          var g = groupByName(pt.getAttribute("data-prod-toggle"));
+          if (!g) return;
+          var allOut = g.variants.every(function (v) { var dd = adminDraft[v.id]; return dd.out || dd.stock === 0; });
+          g.variants.forEach(function (v) {
+            var dd = adminDraft[v.id];
+            if (allOut) { dd.out = false; if (dd.stock === 0) dd.stock = null; }
+            else dd.out = true;
+          });
+          renderAdminList();
+        }
+      });
+      adminSearchInput.addEventListener("input", function () {
+        adminSearchTerm = adminSearchInput.value.trim().toLowerCase();
+        renderAdminList();
+      });
+
+      function adminMsg(text, isErr) {
+        adminSaveMsg.textContent = text;
+        adminSaveMsg.classList.toggle("err", !!isErr);
+      }
+      document.getElementById("adminSave").addEventListener("click", function () {
+        if (!adminDraft) return;
+        var invalid = PRODUCTS.some(function (p) {
+          var d = adminDraft[p.id];
+          return !d || typeof d.price !== "number" || isNaN(d.price) || d.price < 0;
+        });
+        if (invalid || adminListEl.querySelector(".adm-price.invalid")) {
+          adminMsg("Confira os preços destacados antes de salvar.", true);
+          return;
+        }
+        inventory = JSON.parse(JSON.stringify(adminDraft));
+        invPersist();
+        applyInventoryToCatalog();
+        renderAdminList();
+        var now = new Date();
+        var hh = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+        adminMsg("Salvo às " + hh + " — catálogo atualizado" + (supabaseConfigured() ? " no Supabase." : " neste navegador (modo de teste)."), false);
+      });
+
+      var resetArmTimer = null;
+      document.getElementById("adminReset").addEventListener("click", function () {
+        var btn = this;
+        if (!btn.classList.contains("armed")) {
+          btn.classList.add("armed");
+          btn.textContent = "Confirmar restauração";
+          clearTimeout(resetArmTimer);
+          resetArmTimer = setTimeout(function () {
+            btn.classList.remove("armed");
+            btn.textContent = "Restaurar catálogo original";
+          }, 4000);
+          return;
+        }
+        clearTimeout(resetArmTimer);
+        btn.classList.remove("armed");
+        btn.textContent = "Restaurar catálogo original";
+        inventory = {};
+        invClearLocal();
+        buildDraft();
+        applyInventoryToCatalog();
+        renderAdminList();
+        adminMsg("Catálogo original restaurado — preços e estoque de fábrica.", false);
+      });
+
+      function showAdminLogin() {
+        adminLoginView.hidden = false;
+        adminPanelView.hidden = true;
+        adminSavebar.hidden = true;
+      }
+      function showAdminPanel() {
+        adminLoginView.hidden = true;
+        adminPanelView.hidden = false;
+        adminSavebar.hidden = false;
+        buildDraft();
+        renderAdminList();
+        adminMsg("", false);
+      }
+      function enterAdmin() {
+        adminAuthed = true;
+        document.getElementById("admPass").value = "";
+        document.getElementById("adminLoginErr").style.display = "none";
+        showAdminPanel();
+      }
+      document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var err = document.getElementById("adminLoginErr");
+        function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+        var email = document.getElementById("admEmail").value.trim().toLowerCase();
+        var pass = document.getElementById("admPass").value;
+        err.style.display = "none";
+        if (email !== ADMIN_EMAIL) { fail("Este e-mail não é o do administrador. Para o teste, use " + ADMIN_EMAIL + "."); return; }
+        if (supabaseConfigured()) {
+          sbSignIn(email, pass).then(function (session) {
+            if (session && session.access_token) enterAdmin();
+            else fail("E-mail ou senha incorretos no Supabase.");
+          });
+          return;
+        }
+        if (!pass) { fail("Digite qualquer senha para entrar no modo de teste — a senha de verdade é criada quando o Supabase for ligado."); return; }
+        enterAdmin();
+      });
+      document.getElementById("adminLogout").addEventListener("click", function () {
+        adminAuthed = false;
+        adminDraft = null;
+        showAdminLogin();
+      });
+
+      function openAdmin(trigger) {
+        adminLastFocus = trigger || document.activeElement;
+        adminOverlay.classList.add("open");
+        document.body.style.overflow = "hidden";
+        overlayOpened("admin");
+        if (adminAuthed) showAdminPanel();
+        else { showAdminLogin(); document.getElementById("admEmail").focus(); }
+      }
+      function closeAdminUI() {
+        adminOverlay.classList.remove("open");
+        if (!drawer.classList.contains("open") && !pmOverlay.classList.contains("open") && !legalModal.classList.contains("open")) document.body.style.overflow = "";
+        if (adminLastFocus && adminLastFocus.focus) adminLastFocus.focus();
+      }
+      document.getElementById("openAdmin").addEventListener("click", function () { openAdmin(this); });
+      document.getElementById("adminClose").addEventListener("click", function () { overlayCloseRequest("admin"); });
+      adminOverlay.addEventListener("click", function (e) { if (e.target === adminOverlay) overlayCloseRequest("admin"); });
+      document.addEventListener("keydown", function (e) { if (e.key === "Escape" && adminOverlay.classList.contains("open")) overlayCloseRequest("admin"); });
+
+      refreshPremium();
       renderCart();
     </script>
   </body>
