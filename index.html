@@ -609,18 +609,19 @@
           height:calc(100dvh - 8px); max-height:calc(100dvh - 8px); overflow:hidden;
         }
         .pmodal-grid{ display:flex; flex-direction:column; }
-        /* Área da foto com altura fixa na proporção retrato 3:4 das fotos dos
-           produtos (a mesma lógica da coluna do desktop): a foto preenche a
-           área ou sobra moldura igual dos dois lados — nunca faixas desiguais
-           que mudam conforme a altura da tela. O teto por dvh garante que o
-           corpo (tamanhos, preço e botão) continua visível sem rolagem. */
+        /* Foto colada em cima e embaixo, sem faixa: a área da foto abraça a
+           proporção real de cada foto (height:auto), então não sobra espaço
+           acima nem abaixo — só a margem lateral de 12px dos dois lados,
+           igual para todos os produtos. Os cantos da foto são arredondados.
+           A foto continua inteira (contain, sem corte) e o teto por dvh
+           garante que o corpo (tamanhos, preço e botão) continua visível
+           sem rolagem; se o teto atuar, a sobra aparece só nas laterais. */
         .pmodal-media{
-          flex:0 1 auto; min-height:0; padding:12px 12px 8px; gap:8px;
-          height:min(calc((100vw - 24px) * 4 / 3 + 20px), calc(100dvh - 370px));
+          flex:0 1 auto; min-height:0; padding:0 12px; gap:8px;
         }
         .pmodal-media .main-photo{
-          flex:1 1 auto; min-height:0; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; object-position:center;
-          border-radius:11px;
+          flex:0 1 auto; min-height:0; width:100%; height:auto; max-height:calc(100dvh - 370px); object-fit:contain; object-position:center;
+          border-radius:16px;
         }
         .pmodal-thumbs{ gap:6px; }
         .pmodal-thumbs button{ width:44px; height:44px; min-height:44px; border-radius:8px; }
