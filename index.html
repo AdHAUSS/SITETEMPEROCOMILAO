@@ -609,7 +609,15 @@
           height:calc(100dvh - 8px); max-height:calc(100dvh - 8px); overflow:hidden;
         }
         .pmodal-grid{ display:flex; flex-direction:column; }
-        .pmodal-media{ flex:1 1 auto; min-height:0; padding:12px 12px 8px; gap:8px; }
+        /* Área da foto com altura fixa na proporção retrato 3:4 das fotos dos
+           produtos (a mesma lógica da coluna do desktop): a foto preenche a
+           área ou sobra moldura igual dos dois lados — nunca faixas desiguais
+           que mudam conforme a altura da tela. O teto por dvh garante que o
+           corpo (tamanhos, preço e botão) continua visível sem rolagem. */
+        .pmodal-media{
+          flex:0 1 auto; min-height:0; padding:12px 12px 8px; gap:8px;
+          height:min(calc((100vw - 24px) * 4 / 3 + 20px), calc(100dvh - 370px));
+        }
         .pmodal-media .main-photo{
           flex:1 1 auto; min-height:0; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; object-position:center;
           border-radius:11px;
@@ -1583,6 +1591,36 @@
       });
       renderCatalog();
 
+      /* ---------- botão voltar fecha só a camada aberta ----------
+         Cada camada (pop-up do produto, carrinho/checkout, modal legal)
+         empilha uma entrada no histórico ao abrir. Apertar "voltar" no
+         celular fecha só a camada de cima e devolve o usuário à página —
+         sem sair do site e sem tocar no carrinho. Fechar pela interface
+         (X, fundo, Esc, após adicionar) consome a mesma entrada via
+         history.back(), e é o popstate quem faz o fechamento visual. */
+      var overlayStack = [];
+      function overlayOpened(name) {
+        if (overlayStack.indexOf(name) !== -1) return;
+        overlayStack.push(name);
+        try { history.pushState({ tcOverlay: name }, ""); }
+        catch (e) { overlayStack.pop(); }
+      }
+      function overlayCloseRequest(name) {
+        var i = overlayStack.indexOf(name);
+        if (i === -1) { overlayDoClose(name); return; }
+        if (i === overlayStack.length - 1) { history.back(); }
+        else { overlayStack.splice(i, 1); overlayDoClose(name); }
+      }
+      function overlayDoClose(name) {
+        if (name === "product") closeProductUI();
+        else if (name === "cart") closeCartUI();
+        else if (name === "legal") closeLegalUI();
+      }
+      window.addEventListener("popstate", function () {
+        var top = overlayStack.pop();
+        if (top) overlayDoClose(top);
+      });
+
       /* ---------- mini página do produto (pop-up) ---------- */
       var pmOverlay = document.getElementById("productModal");
       var pmState = { group: null, variant: null, qty: 1, lastFocus: null };
@@ -1640,9 +1678,11 @@
         pmSelectVariant(g.main.id);
         pmOverlay.classList.add("open");
         document.body.style.overflow = "hidden";
+        overlayOpened("product");
         document.getElementById("productModalClose").focus();
       }
-      function closeProduct() {
+      function closeProduct() { overlayCloseRequest("product"); }
+      function closeProductUI() {
         pmOverlay.classList.remove("open");
         if (!drawer.classList.contains("open")) document.body.style.overflow = "";
         if (pmState.lastFocus && pmState.lastFocus.focus) pmState.lastFocus.focus();
@@ -1849,9 +1889,11 @@
         drawer.classList.add("open");
         overlay.classList.add("open");
         document.body.style.overflow = "hidden";
+        overlayOpened("cart");
         document.getElementById("closeCart").focus();
       }
-      function closeCartFn() {
+      function closeCartFn() { overlayCloseRequest("cart"); }
+      function closeCartUI() {
         drawer.classList.remove("open");
         overlay.classList.remove("open");
         document.body.style.overflow = "";
@@ -2188,9 +2230,11 @@
         legalModal.classList.add("open");
         legalModal.querySelector(".lmodal").scrollTop = 0;
         document.body.style.overflow = "hidden";
+        overlayOpened("legal");
         document.getElementById("legalModalClose").focus();
       }
-      function closeLegal() {
+      function closeLegal() { overlayCloseRequest("legal"); }
+      function closeLegalUI() {
         legalModal.classList.remove("open");
         if (!drawer.classList.contains("open") && !pmOverlay.classList.contains("open")) document.body.style.overflow = "";
         if (legalLastFocus && legalLastFocus.focus) legalLastFocus.focus();
