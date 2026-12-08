@@ -1311,7 +1311,7 @@
         <article class="legal-doc" id="doc-termos">
           <span class="ld-kicker">Tempero Comilão</span>
           <h2>Termos de Uso</h2>
-          <p class="ld-updated">Última atualização: 7 de dezembro de 2026</p>
+          <p class="ld-updated">Última atualização: 8 de dezembro de 2026</p>
 
           <h3>1. Quem somos</h3>
           <p>Este site é da <b>Tempero Comilão</b>, nome fantasia da <b>INDÚSTRIA E COMÉRCIO DE ALIMENTOS JANUÁRIA LTDA</b>, CNPJ 07.370.283/0001-02, com endereço na Rua Hum, nº 71, Bairro Jussara, Januária - MG, CEP 39480-000. Instagram: @comilao_tempero.</p>
@@ -1321,7 +1321,8 @@
           <ul>
             <li>Este site é um catálogo com carrinho: você escolhe os produtos, informa entrega ou retirada e a forma de pagamento, e o pedido é <b>enviado para o nosso WhatsApp</b>.</li>
             <li>O pedido só é considerado <b>confirmado depois que nosso atendimento confirma</b> na conversa: itens, disponibilidade, frete, pagamento e prazo.</li>
-            <li>Não há cadastro nem senha neste site, e nenhuma cobrança é feita automaticamente por aqui.</li>
+            <li>Para quem compra, <b>não há cadastro nem senha neste site</b>, e nenhuma cobrança é feita automaticamente por aqui. Os pedidos dos clientes são enviados somente para o WhatsApp da loja e <b>não são guardados no banco de dados do site (Supabase)</b>.</li>
+            <li>O site tem uma <b>área restrita do administrador</b> (painel de estoque e preços), com acesso por login. Essa área não é para clientes e é descrita no item 9 destes Termos.</li>
           </ul>
 
           <h3>3. Preços e produtos</h3>
@@ -1329,6 +1330,7 @@
             <li>Os preços exibidos são os praticados no catálogo na data da consulta. O valor final, incluindo o frete quando houver, é o confirmado pelo atendimento no WhatsApp.</li>
             <li>As fotos são ilustrativas das embalagens e dos produtos. Em caso de erro evidente de preço ou de descrição, o atendimento informará a correção antes da confirmação do pedido.</li>
             <li>A disponibilidade dos itens é confirmada no atendimento, no momento do pedido.</li>
+            <li>O catálogo exibido — produtos, tamanhos, preços e estoque — é mantido pela loja no painel do administrador e guardado no <b>Supabase</b>, serviço de banco de dados usado como operador (veja a Política de Privacidade). Se o banco não responder no momento do acesso, o site pode exibir a versão do catálogo incorporada na página.</li>
           </ul>
 
           <h3>4. Pagamento</h3>
@@ -1359,19 +1361,28 @@
           <h3>8. Responsabilidades e alterações</h3>
           <p>Buscamos manter o site disponível e as informações corretas, mas podem ocorrer indisponibilidades temporárias ou atualizações de preços e produtos sem aviso prévio — o que vale é sempre a confirmação do atendimento. Estes Termos podem ser atualizados; a versão vigente é a publicada nesta página, com a data acima.</p>
           <p>Dúvidas sobre estes Termos: casadotemperodistribuidora@gmail.com · WhatsApp (38) 99161-2266.</p>
+
+          <h3>9. Painel do administrador e Supabase</h3>
+          <ul>
+            <li>O painel do administrador serve para a loja controlar o catálogo: produtos, tamanhos, preços e quantidades em estoque. O acesso é restrito a pessoas autorizadas pela loja.</li>
+            <li>O login do painel coleta <b>e-mail e senha</b> da conta da administradora (ou de outro acesso autorizado). A autenticação e a sessão são processadas pelo <b>Supabase</b>, que atua como operador dos dados nessa parte do site.</li>
+            <li>No Supabase ficam guardados: a <b>conta da administradora</b> (e-mail, senha criptografada e dados de sessão) e o <b>catálogo com estoque e preços</b>. O servidor do projeto fica na <b>região de São Paulo</b>.</li>
+            <li>Quem tem acesso ao painel deve manter a senha em sigilo, não compartilhar a conta e sair da sessão ao terminar. A loja pode criar, alterar ou revogar acessos de administradores a qualquer momento.</li>
+            <li><b>Pedidos de clientes não entram no Supabase:</b> eles continuam sendo enviados somente para o WhatsApp oficial da loja, como descrito no item 2.</li>
+          </ul>
         </article>
 
         <article class="legal-doc" id="doc-privacidade">
           <span class="ld-kicker">Tempero Comilão · LGPD — Lei nº 13.709/2018</span>
           <h2>Política de Privacidade</h2>
-          <p class="ld-updated">Última atualização: 7 de dezembro de 2026</p>
+          <p class="ld-updated">Última atualização: 8 de dezembro de 2026</p>
 
           <h3>1. Controladora dos dados</h3>
           <p><b>INDÚSTRIA E COMÉRCIO DE ALIMENTOS JANUÁRIA LTDA</b> (Tempero Comilão), CNPJ 07.370.283/0001-02, Rua Hum, nº 71, Bairro Jussara, Januária - MG, CEP 39480-000.</p>
           <div class="ld-box"><p><b>Canal de privacidade:</b> e-mail <a href="mailto:casadotemperodistribuidora@gmail.com">casadotemperodistribuidora@gmail.com</a> · WhatsApp <a href="https://wa.me/5538991612266" target="_blank" rel="noopener">(38) 99161-2266</a>. Por esse canal você pede acesso, correção ou exclusão dos seus dados e tira dúvidas sobre esta Política. Encarregado de dados (DPO): <span class="to-confirm">a confirmar</span> — enquanto não houver nomeação formal, as solicitações são atendidas pelo canal de privacidade acima.</p></div>
 
           <h3>2. Quais dados coletamos</h3>
-          <p>Coletamos somente os dados que você informa ao montar o pedido neste site e ao falar com o atendimento:</p>
+          <p><b>De quem compra (clientes)</b> — coletamos somente os dados que você informa ao montar o pedido neste site e ao falar com o atendimento:</p>
           <ul>
             <li><b>Identificação e contato:</b> nome e telefone/WhatsApp (quando informado).</li>
             <li><b>Entrega:</b> CEP, rua, número, bairro, cidade/UF e complemento/referência — ou, na retirada, a data e a hora solicitadas.</li>
@@ -1379,35 +1390,46 @@
             <li><b>Observações</b> que você escrever no campo próprio do pedido.</li>
             <li><b>Dados de navegação:</b> informações técnicas geradas ao usar o site e serviços de terceiros necessários ao funcionamento (veja o item 6, Cookies).</li>
           </ul>
-          <p><b>Não coletamos neste site</b> número, validade ou código de segurança de cartão, senhas ou dados bancários. O pagamento é confirmado pelo atendimento, fora deste site.</p>
+          <p><b>Da administradora do painel (área restrita)</b> — o login do painel, que não é para clientes, coleta:</p>
+          <ul>
+            <li><b>E-mail e senha</b> da conta da administradora (ou de outro acesso autorizado pela loja). A senha é guardada de forma <b>criptografada</b> pelo serviço de autenticação do Supabase — a loja não tem acesso à senha em texto puro.</li>
+            <li><b>Dados de sessão e de acesso ao painel:</b> registros necessários para manter o login ativo, validar quem está acessando e proteger a área restrita.</li>
+            <li><b>Catálogo:</b> produtos, tamanhos, preços e quantidades em estoque cadastrados no painel. Esses dados são da operação da loja e, em regra, não são dados pessoais de clientes.</li>
+          </ul>
+          <p><b>Não coletamos de clientes neste site</b> número, validade ou código de segurança de cartão, senhas ou dados bancários. O pagamento é confirmado pelo atendimento, fora deste site. A única senha tratada neste site é a da conta da administradora no painel, descrita acima.</p>
+          <div class="ld-box"><p><b>Pedidos não ficam no Supabase:</b> os dados do pedido do cliente (nome, contato, endereço, itens e observações) são enviados por você somente para o <b>WhatsApp</b> da loja e <b>não são guardados no Supabase</b>. O Supabase guarda apenas a conta da administradora e o catálogo com estoque e preços.</p></div>
 
           <h3>3. Para que usamos (finalidades e bases legais)</h3>
           <ul>
             <li><b>Processar, preparar e entregar ou disponibilizar seu pedido</b> e confirmar o pagamento — execução de contrato/pedido, a seu pedido.</li>
             <li><b>Atendimento:</b> responder dúvidas, confirmar frete, prazo e retirada, e resolver trocas ou problemas com o pedido.</li>
             <li><b>Obrigações legais e fiscais:</b> emitir documentos e guardar registros exigidos por lei.</li>
+            <li><b>Operar o painel do administrador:</b> autenticar a administradora (e-mail, senha criptografada e sessão), manter o acesso restrito e permitir o controle do catálogo, dos preços e do estoque — legítimo interesse da loja na gestão e na segurança do site, e execução das rotinas internas de administração.</li>
             <li>Não usamos os dados do pedido para finalidade diferente sem avisar você e, quando a lei exigir, sem o seu consentimento.</li>
           </ul>
 
-          <h3>4. Com quem compartilhamos</h3>
-          <p>Compartilhamos apenas o necessário para o pedido acontecer:</p>
+          <h3>4. Com quem compartilhamos — e o papel do Supabase</h3>
+          <p>Compartilhamos apenas o necessário para o pedido acontecer e para o site funcionar:</p>
           <ul>
             <li><b>WhatsApp:</b> o pedido é enviado por você para o número da loja e a conversa acontece nessa plataforma, que tem política de privacidade própria.</li>
             <li><b>Correios ou transportadora:</b> nome, endereço e telefone, somente para realizar a entrega quando você escolhe envio.</li>
             <li><b>Pagamento:</b> os dados necessários à confirmação do pagamento são tratados no atendimento e pelo meio de pagamento utilizado — não ficam armazenados neste site.</li>
             <li><b>Serviços técnicos do site:</b> hospedagem e a consulta de CEP (ViaCEP), que recebe apenas o CEP digitado para devolver rua, bairro e cidade.</li>
+            <li><b>Supabase (operador dos dados):</b> plataforma de banco de dados e autenticação que a loja usa para o painel do administrador. Como <b>operador</b>, nos termos da LGPD, o Supabase trata dados somente para prestar esse serviço à loja (controladora), seguindo as configurações do projeto. Nele ficam guardados: <b>(a)</b> a conta da administradora — e-mail, senha criptografada e dados de sessão do login do painel; e <b>(b)</b> o catálogo da loja — produtos, tamanhos, preços e estoque. O projeto está hospedado com servidor na <b>região de São Paulo</b>. <b>Os pedidos dos clientes não são enviados nem guardados no Supabase</b> — eles vão somente para o WhatsApp da loja. A leitura pública do catálogo é limitada a preços e estoque; a alteração do catálogo exige login de administrador.</li>
             <li><b>Autoridades:</b> somente quando houver obrigação legal ou ordem de autoridade competente.</li>
           </ul>
           <p>Não vendemos seus dados pessoais.</p>
 
           <h3>5. Por quanto tempo guardamos (retenção)</h3>
           <p>Guardamos os dados do pedido somente pelo tempo necessário para cumprir as finalidades acima e as obrigações legais e fiscais aplicáveis. Encerradas essas necessidades, os dados são eliminados ou anonimizados, salvo as hipóteses de guarda permitidas pela LGPD. <span class="to-confirm">Prazos exatos de retenção por tipo de registro: a confirmar</span> com a contabilidade da loja.</p>
+          <p>No Supabase, a conta da administradora e o catálogo são mantidos enquanto o painel estiver em uso pela loja; ao encerrar uma conta de acesso, a loja pode revogar o login e eliminar o cadastro correspondente. <span class="to-confirm">Prazos exatos de retenção da conta e dos registros de sessão no Supabase: a confirmar.</span></p>
 
           <h3>6. Cookies e dados de navegação</h3>
           <ul>
             <li>Este site <b>não usa cookies próprios de publicidade nem de rastreamento</b> para montar perfil de consumo.</li>
             <li>Recursos técnicos de terceiros carregados pela página — como fontes, vídeos e a consulta de CEP — podem gerar registros técnicos (por exemplo, endereço IP e data/hora de acesso) nos servidores desses serviços, conforme as políticas deles.</li>
             <li>Você pode bloquear cookies no seu navegador; o catálogo e o pedido continuam funcionando, pois a compra não depende de cookies.</li>
+            <li><b>Sessão do administrador:</b> ao entrar no painel, o Supabase mantém os dados da sessão de login no próprio navegador, somente para manter o acesso enquanto a aba está em uso. Essa sessão é da administradora, não cria perfil de clientes e não é usada para publicidade. Ao sair do painel ou fechar a sessão, faça logout no próprio painel.</li>
           </ul>
 
           <h3>7. Seus direitos como titular (LGPD, art. 18)</h3>
@@ -1422,7 +1444,7 @@
           <p>Para exercer qualquer direito, escreva para casadotemperodistribuidora@gmail.com ou chame no WhatsApp (38) 99161-2266 informando seu nome e o pedido relacionado. Podemos pedir uma confirmação simples da sua identidade para proteger seus dados. <span class="to-confirm">Prazo de resposta: atendemos no menor tempo possível, dentro do prazo previsto na LGPD.</span></p>
 
           <h3>8. Segurança</h3>
-          <p>Aplicamos medidas técnicas e organizacionais compatíveis com o porte da loja: site servido em HTTPS, acesso aos pedidos restrito à equipe de atendimento e nenhum dado de cartão armazenado neste site. Detalhes na página de Segurança. Nenhum sistema é totalmente imune a incidentes; se ocorrer um incidente relevante com seus dados, comunicaremos você e a ANPD quando a lei exigir.</p>
+          <p>Aplicamos medidas técnicas e organizacionais compatíveis com o porte da loja: site servido em HTTPS, acesso aos pedidos restrito à equipe de atendimento e nenhum dado de cartão armazenado neste site. No painel, o acesso exige login pelo Supabase, a senha da administradora é guardada de forma criptografada pelo serviço de autenticação, somente contas autorizadas podem alterar o catálogo e a leitura pública se limita a preços e estoque. Detalhes na página de Segurança. Nenhum sistema é totalmente imune a incidentes; se ocorrer um incidente relevante com seus dados, comunicaremos você e a ANPD quando a lei exigir.</p>
 
           <h3>9. Crianças e adolescentes</h3>
           <p>O site é dirigido a compradores adultos. Não coletamos intencionalmente dados de crianças; se um responsável identificar um pedido com dados de menor sem autorização, pode pedir a eliminação pelo canal de privacidade.</p>
@@ -1434,22 +1456,33 @@
         <article class="legal-doc" id="doc-seguranca">
           <span class="ld-kicker">Tempero Comilão</span>
           <h2>Segurança</h2>
-          <p class="ld-updated">Última atualização: 7 de dezembro de 2026</p>
+          <p class="ld-updated">Última atualização: 8 de dezembro de 2026</p>
 
           <h3>Como protegemos sua compra</h3>
           <ul>
             <li><b>HTTPS:</b> a navegação neste site é feita por conexão criptografada (cadeado no navegador), o que protege os dados digitados durante o envio do pedido.</li>
-            <li><b>Sem dados de cartão aqui:</b> este site não pede, não processa e não armazena número de cartão, validade, código de segurança ou senhas. Nunca digite dados de cartão em campos deste site.</li>
+            <li><b>Sem dados de cartão aqui:</b> este site não pede, não processa e não armazena número de cartão, validade ou código de segurança. Nunca digite dados de cartão em campos deste site.</li>
             <li><b>Pagamento confirmado pelo operador:</b> Pix, débito e crédito são acertados com nosso atendimento no WhatsApp oficial, que confirma valores e meios de pagamento antes de qualquer cobrança.</li>
             <li><b>Acesso restrito:</b> os pedidos recebidos ficam acessíveis apenas à equipe de atendimento da loja, para preparar, entregar e confirmar o pagamento.</li>
             <li><b>Dados mínimos:</b> pedimos só o necessário para o pedido — nome, contato, endereço de entrega e itens — conforme a Política de Privacidade.</li>
+            <li><b>Pedidos fora do banco de dados:</b> os pedidos dos clientes são enviados somente para o WhatsApp da loja e <b>não são guardados no Supabase</b>. O banco guarda apenas o catálogo e a conta da administradora, descritos abaixo.</li>
+          </ul>
+
+          <h3>Como protegemos o painel do administrador</h3>
+          <ul>
+            <li><b>Login pelo Supabase:</b> o painel usa o serviço de autenticação do <b>Supabase</b>, operador dos dados do painel. O login coleta <b>e-mail e senha</b> apenas de quem administra a loja — clientes não têm login neste site.</li>
+            <li><b>Senha criptografada:</b> a senha da administradora é guardada de forma criptografada pelo Supabase e não fica salva em texto puro neste site. A loja não vê a senha digitada.</li>
+            <li><b>Sessão protegida:</b> após o login, a sessão fica ativa somente no navegador em uso para manter o acesso ao painel. Ao terminar, a administradora deve sair pelo botão de logout do painel.</li>
+            <li><b>Escrita só com login:</b> qualquer pessoa pode ver o catálogo público (produtos, preços e disponibilidade), mas <b>só contas autorizadas e logadas podem alterar</b> preços, estoque e o status de esgotado.</li>
+            <li><b>Onde ficam os dados do painel:</b> a conta da administradora (e-mail, senha criptografada e sessão) e o catálogo com estoque e preços ficam no projeto da loja no Supabase, com servidor na <b>região de São Paulo</b>.</li>
+            <li><b>Cuidados da administradora:</b> usar senha exclusiva e forte, não compartilhar a conta, não deixar o painel aberto em aparelho de terceiros e avisar a loja se suspeitar de acesso indevido, para revogação do acesso.</li>
           </ul>
 
           <h3>Cuidados que você deve tomar</h3>
           <ul>
             <li>Confirme o canal oficial antes de pagar: <b>WhatsApp (38) 99161-2266</b> e Instagram <b>@comilao_tempero</b>. Desconfie de números, perfis ou links diferentes pedindo pagamento em nome da loja.</li>
             <li>Confira o destinatário e o valor antes de confirmar um Pix ou pagamento com cartão enviado pelo atendimento.</li>
-            <li>Não compartilhamos códigos, senhas ou dados de cartão por este site — se alguém pedir isso em nosso nome, não envie e avise a loja.</li>
+            <li>Para clientes, não pedimos códigos, senhas ou dados de cartão por este site nem pelo WhatsApp — se alguém pedir isso em nosso nome fora do login do painel do administrador, não envie e avise a loja.</li>
           </ul>
 
           <h3>Limites e contato</h3>
