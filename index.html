@@ -1517,12 +1517,12 @@
                 <label for="admPass">Senha</label>
                 <input type="password" id="admPass" autocomplete="current-password" placeholder="Sua senha" />
               </div>
-              <p class="admin-test-note"><b>Acesso pelo Supabase:</b> entre com o e-mail do administrador e a senha definida ao aceitar o convite enviado por e-mail. Se você ainda não aceitou o convite, abra o e-mail do Supabase e defina sua senha primeiro — sem ela, o login não entra.</p>
+              <p class="admin-test-note"><b>Acesso pelo Supabase:</b> entre com um dos e-mails autorizados — <b>contato.adhauss@gmail.com</b> ou <b>comilaotempero@gmail.com</b> — e a senha daquela conta, definida ao aceitar o convite enviado por e-mail. Cada administrador tem a sua própria senha do Supabase Auth. Se você ainda não aceitou o convite, abra o e-mail do Supabase e defina sua senha primeiro — sem ela, o login não entra.</p>
               <p class="form-err" id="adminLoginErr"></p>
               <button class="admin-primary" type="submit" style="width:100%">Entrar no painel</button>
             </form>
             <form id="adminSetPassForm" novalidate hidden>
-              <p class="admin-login-sub" style="margin-top:22px">Você chegou pelo link do convite. Defina a senha da conta do administrador para concluir o acesso:</p>
+              <p class="admin-login-sub" style="margin-top:22px">Você chegou pelo link do convite. Defina a senha da sua conta de administrador para concluir o acesso:</p>
               <div class="field">
                 <label for="admNewPass">Nova senha</label>
                 <input type="password" id="admNewPass" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" />
@@ -1661,16 +1661,23 @@
          tira o tamanho do ar no catálogo.
          O catálogo lê preços e estoque das variantes na abertura; se o
          Supabase não responder, valem os dados atuais embutidos no site.
-         No primeiro login da administradora, se as tabelas estiverem
-         vazias, o painel semeia o catálogo atual (33 produtos,
-         38 tamanhos, preços atuais, estoque vazio/sem controle).
+         No primeiro login de um administrador autorizado, se as
+         tabelas estiverem vazias, o painel semeia o catálogo atual
+         (33 produtos, 38 tamanhos, preços atuais, estoque vazio/sem
+         controle). Administradores autorizados: ver ADMIN_EMAILS.
          A sessão do Supabase Auth fica só na sessão desta aba
          (sessionStorage) — nada de estoque ou preço é guardado neste
          navegador.
          ================================================================ */
       var SUPABASE_URL = "https://luhimqqaxdiooktcmtpi.supabase.co";
       var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1aGltcXFheGRpb29rdGNtdHBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MzM4NTMsImV4cCI6MjExMjMwOTg1M30.NHKvyeNYk7heQ-oQETvjeT3jrWQ2ERRzCX0d2gIZPOc";
-      var ADMIN_EMAIL = "contato.adhauss@gmail.com";
+      /* Administradores autorizados no painel — cada um entra com o
+         seu próprio e-mail e a sua própria senha do Supabase Auth. */
+      var ADMIN_EMAILS = ["contato.adhauss@gmail.com", "comilaotempero@gmail.com"];
+      var ADMIN_EMAIL = ADMIN_EMAILS[0]; /* compat: primeiro administrador */
+      function isAdminEmail(email) {
+        return ADMIN_EMAILS.indexOf(String(email || "").trim().toLowerCase()) !== -1;
+      }
       var LOW_STOCK_LIMIT = 5;      /* até 5 un. = alerta de estoque baixo */
       var SB_SESSION_KEY = "tc-admin-sessao-v1";
 
@@ -3089,7 +3096,7 @@
         var email = document.getElementById("admEmail").value.trim().toLowerCase();
         var pass = document.getElementById("admPass").value;
         err.style.display = "none";
-        if (email !== ADMIN_EMAIL) { fail("Este e-mail não é o do administrador. Use " + ADMIN_EMAIL + "."); return; }
+        if (!isAdminEmail(email)) { fail("Este e-mail não está autorizado para o painel. Use um dos e-mails de administrador: " + ADMIN_EMAILS.join(" ou ") + "."); return; }
         if (!pass) { fail("Digite a senha definida no Supabase."); return; }
         if (btn) btn.disabled = true;
         sbSignIn(email, pass).then(function (res) {
