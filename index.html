@@ -1484,15 +1484,28 @@
                 <label for="admPass">Senha</label>
                 <input type="password" id="admPass" autocomplete="current-password" placeholder="Sua senha" />
               </div>
-              <p class="admin-test-note"><b>Modo de teste:</b> o projeto Supabase ainda não foi criado, então este login é só local — confira o e-mail do administrador e use qualquer senha para entrar e testar o painel. Quando o Supabase for ligado, a senha passa a ser a da conta cadastrada lá e o estoque vale para todos os clientes.</p>
+              <p class="admin-test-note"><b>Acesso pelo Supabase:</b> entre com o e-mail do administrador e a senha definida ao aceitar o convite enviado por e-mail. Se você ainda não aceitou o convite, abra o e-mail do Supabase e defina sua senha primeiro — sem ela, o login não entra.</p>
               <p class="form-err" id="adminLoginErr"></p>
               <button class="admin-primary" type="submit" style="width:100%">Entrar no painel</button>
+            </form>
+            <form id="adminSetPassForm" novalidate hidden>
+              <p class="admin-login-sub" style="margin-top:22px">Você chegou pelo link do convite. Defina a senha da conta do administrador para concluir o acesso:</p>
+              <div class="field">
+                <label for="admNewPass">Nova senha</label>
+                <input type="password" id="admNewPass" autocomplete="new-password" placeholder="Mínimo de 6 caracteres" />
+              </div>
+              <div class="field">
+                <label for="admNewPass2">Repita a nova senha</label>
+                <input type="password" id="admNewPass2" autocomplete="new-password" placeholder="Repita a senha" />
+              </div>
+              <p class="form-err" id="adminSetPassErr"></p>
+              <button class="admin-primary" type="submit" style="width:100%">Definir senha e entrar</button>
             </form>
           </div>
 
           <!-- PAINEL -->
           <div class="admin-panel" id="adminPanel" hidden>
-            <div class="admin-banner"><b>Modo de teste — Supabase ainda não ligado.</b> Os preços e o estoque que você salvar aqui ficam guardados <b>só neste navegador</b> e valem só nele. Quando o projeto Supabase for criado e ligado ao site, o painel passa a salvar no banco de dados e o catálogo reflete o estoque para todos os clientes.</div>
+            <div class="admin-banner"><b>Painel conectado ao Supabase.</b> Preços e estoque salvos aqui são gravados no banco de dados e o catálogo reflete as mudanças para <b>todos os visitantes</b>, em qualquer aparelho.</div>
             <div class="admin-alert" id="adminLowAlert" hidden></div>
             <div class="admin-tools">
               <div class="search-box admin-search">
@@ -1599,68 +1612,39 @@
       PRODUCTS.forEach(function (p) { BY_ID[p.id] = p; });
 
       /* ================================================================
-         ESTOQUE E PREÇOS — camada de dados do painel do administrador
+         ESTOQUE E PREÇOS — painel do administrador ligado ao Supabase
          ----------------------------------------------------------------
-         Modelo (espelha as tabelas do Supabase):
-           produtos  (id, nome, categoria, descricao, ativo)
-           variantes (id, produto_id, tamanho, preco, estoque, esgotado)
+         Projeto: luhimqqaxdiooktcmtpi.supabase.co (chave pública anon
+         abaixo — a chave service_role NUNCA entra neste arquivo).
+         Tabelas (RLS ativo: leitura pública para anon, escrita só para
+         usuários autenticados):
+           produtos  (id text PK, nome, categoria, descricao, foto)
+           variantes (id text PK, produto_id -> produtos, tamanho,
+                      preco numeric, estoque integer,
+                      esgotado boolean default false)
          O estoque é POR TAMANHO: cada variante (produto + gramagem) tem
          preço e quantidade próprios. estoque = null significa "sem
          controle" (sempre disponível); estoque = 0 ou esgotado = true
          tira o tamanho do ar no catálogo.
-
-         COMO LIGAR O SUPABASE (quando o projeto for criado):
-           1. Criar o projeto em supabase.com e rodar o SQL:
-                create table produtos (
-                  id text primary key, nome text not null,
-                  categoria text, descricao text,
-                  ativo boolean not null default true
-                );
-                create table variantes (
-                  id text primary key,
-                  produto_id text not null references produtos(id),
-                  tamanho text not null,
-                  preco numeric(10,2) not null,
-                  estoque integer,
-                  esgotado boolean not null default false
-                );
-           2. Popular as tabelas com os produtos do catálogo (os ids das
-              variantes são os mesmos ids usados neste site).
-           3. Criar o usuário administrador no Supabase Auth com o e-mail
-              ADMIN_EMAIL abaixo, e políticas RLS: leitura pública das
-              variantes; escrita só para o usuário administrador.
-           4. Preencher SUPABASE_URL e SUPABASE_ANON_KEY abaixo.
-           Com a configuração preenchida, o login usa o Supabase Auth e
-           leitura/escrita usam as tabelas acima (funções sb*). Sem
-           configuração, o painel roda em MODO DE TESTE: os dados ficam
-           salvos só neste navegador (localStorage).
+         O catálogo lê preços e estoque das variantes na abertura; se o
+         Supabase não responder, valem os dados atuais embutidos no site.
+         No primeiro login da administradora, se as tabelas estiverem
+         vazias, o painel semeia o catálogo atual (33 produtos,
+         38 tamanhos, preços atuais, estoque vazio/sem controle).
+         A sessão do Supabase Auth fica só na sessão desta aba
+         (sessionStorage) — nada de estoque ou preço é guardado neste
+         navegador.
          ================================================================ */
-      var SUPABASE_URL = "";        /* ex.: "https://xxxxx.supabase.co" */
-      var SUPABASE_ANON_KEY = "";   /* chave pública (anon) do projeto */
+      var SUPABASE_URL = "https://luhimqqaxdiooktcmtpi.supabase.co";
+      var SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imx1aGltcXFheGRpb29rdGNtdHBpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTY3MzM4NTMsImV4cCI6MjExMjMwOTg1M30.NHKvyeNYk7heQ-oQETvjeT3jrWQ2ERRzCX0d2gIZPOc";
       var ADMIN_EMAIL = "contato.adhauss@gmail.com";
       var LOW_STOCK_LIMIT = 5;      /* até 5 un. = alerta de estoque baixo */
-      var INV_STORAGE_KEY = "tc-inventario-v1";
+      var SB_SESSION_KEY = "tc-admin-sessao-v1";
 
       function supabaseConfigured() { return !!(SUPABASE_URL && SUPABASE_ANON_KEY); }
 
       /* inventory: { [varianteId]: { price:Number, stock:Number|null, out:Boolean } } */
       var inventory = {};
-      function invLoadLocal() {
-        try {
-          var raw = localStorage.getItem(INV_STORAGE_KEY);
-          if (!raw) return;
-          var data = JSON.parse(raw);
-          if (data && data.variants) inventory = data.variants;
-        } catch (e) { /* navegador sem storage: painel segue em memória */ }
-      }
-      function invSaveLocal() {
-        try {
-          localStorage.setItem(INV_STORAGE_KEY, JSON.stringify({ variants: inventory, updatedAt: new Date().toISOString() }));
-        } catch (e) { /* sem storage: vale só nesta sessão */ }
-      }
-      function invClearLocal() {
-        try { localStorage.removeItem(INV_STORAGE_KEY); } catch (e) {}
-      }
       function invGet(p) {
         var base = (p.basePrice !== undefined ? p.basePrice : p.price);
         var r = inventory[p.id];
@@ -1680,11 +1664,80 @@
         return Math.min.apply(null, list.map(function (v) { return v.price; }));
       }
 
-      /* --- Supabase (REST + Auth): só roda com a configuração preenchida --- */
+      /* --- Supabase (REST + Auth) --- */
       function sbProdutoId(p) { return p.id.replace(/-[^-]+$/, ""); }
+
+      /* Sessão do Supabase Auth: guardada só na sessão desta aba. */
+      var sbSession = null; /* { access_token, refresh_token, expires_at } */
+      var sbNeedsPassword = false; /* veio do link de convite/recuperação */
+      function sbStoreSession(s) {
+        sbSession = s;
+        try {
+          if (s) sessionStorage.setItem(SB_SESSION_KEY, JSON.stringify(s));
+          else sessionStorage.removeItem(SB_SESSION_KEY);
+        } catch (e) { /* sem storage: sessão só em memória */ }
+      }
+      function sbRestoreSession() {
+        try {
+          var raw = sessionStorage.getItem(SB_SESSION_KEY);
+          if (!raw) return;
+          var s = JSON.parse(raw);
+          if (s && s.access_token) sbSession = s;
+        } catch (e) {}
+      }
+      function sbSessionExpired() {
+        return !sbSession || !sbSession.expires_at || (Date.now() / 1000) > (sbSession.expires_at - 30);
+      }
+      function sbRefreshSession() {
+        if (!sbSession || !sbSession.refresh_token) return Promise.resolve(false);
+        return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=refresh_token", {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
+          body: JSON.stringify({ refresh_token: sbSession.refresh_token })
+        }).then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (data && data.access_token) { sbStoreSession(sbSessionFromAuth(data)); return true; }
+            sbStoreSession(null);
+            return false;
+          })
+          .catch(function () { return false; });
+      }
+      function sbSessionFromAuth(data) {
+        return {
+          access_token: data.access_token,
+          refresh_token: data.refresh_token || (sbSession && sbSession.refresh_token) || null,
+          expires_at: data.expires_at || (Math.floor(Date.now() / 1000) + (Number(data.expires_in) || 3600))
+        };
+      }
+      function sbAuthToken() { return (sbSession && sbSession.access_token) || SUPABASE_ANON_KEY; }
+      function sbAnonHeaders() { return { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY }; }
+      function sbWriteHeaders() {
+        return {
+          apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + sbAuthToken(),
+          "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
+        };
+      }
+      /* Link de convite/recuperação do Supabase Auth chega com os tokens
+         no # da URL: guarda a sessão e pede a definição da senha. */
+      (function sbCaptureAuthLink() {
+        if (!supabaseConfigured() || !location.hash || location.hash.indexOf("access_token=") === -1) return;
+        var params = {};
+        location.hash.slice(1).split("&").forEach(function (kv) {
+          var i = kv.indexOf("=");
+          if (i > 0) params[decodeURIComponent(kv.slice(0, i))] = decodeURIComponent(kv.slice(i + 1));
+        });
+        if (!params.access_token) return;
+        sbStoreSession(sbSessionFromAuth(params));
+        sbNeedsPassword = (params.type === "invite" || params.type === "recovery");
+        try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+      })();
+
+      /* Leitura pública do catálogo: preços e estoque das variantes.
+         Devolve null se o Supabase não responder — aí valem os dados
+         atuais embutidos no site (fallback). */
       function sbFetchInventory() {
         return fetch(SUPABASE_URL + "/rest/v1/variantes?select=id,preco,estoque,esgotado", {
-          headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY }
+          headers: sbAnonHeaders()
         }).then(function (r) { return r.ok ? r.json() : null; })
           .then(function (rows) {
             if (!rows) return null;
@@ -1700,37 +1753,105 @@
           })
           .catch(function () { return null; });
       }
-      function sbPushInventory() {
-        if (!supabaseConfigured()) return Promise.resolve(false);
-        var rows = PRODUCTS.map(function (p) {
-          var r = invGet(p);
+      function sbVariantRows(getFn) {
+        return PRODUCTS.map(function (p) {
+          var r = getFn(p);
           return { id: p.id, produto_id: sbProdutoId(p), tamanho: p.size, preco: r.price, estoque: r.stock, esgotado: r.out };
         });
-        return fetch(SUPABASE_URL + "/rest/v1/variantes", {
+      }
+      function sbUpsert(table, rows) {
+        return fetch(SUPABASE_URL + "/rest/v1/" + table, {
           method: "POST",
-          headers: {
-            apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + SUPABASE_ANON_KEY,
-            "Content-Type": "application/json", Prefer: "resolution=merge-duplicates"
-          },
+          headers: sbWriteHeaders(),
           body: JSON.stringify(rows)
         }).then(function (r) { return r.ok; }).catch(function () { return false; });
+      }
+      /* Grava preços e estoque de todas as variantes (login exigido). */
+      function sbPushInventory() {
+        if (!supabaseConfigured() || !sbSession) return Promise.resolve(false);
+        var send = function () { return sbUpsert("variantes", sbVariantRows(invGet)); };
+        if (sbSessionExpired()) return sbRefreshSession().then(function (ok) { return ok ? send() : false; });
+        return send();
+      }
+      /* Primeira ligação: se as tabelas estiverem vazias, semeia com o
+         catálogo atual do site — 33 produtos e 38 tamanhos, preços
+         atuais e estoque vazio (null = sem controle) até a
+         administradora preencher. Nunca sobrescreve dados existentes. */
+      function sbSeedIfEmpty() {
+        if (!supabaseConfigured() || !sbSession) return Promise.resolve("skip");
+        var prep = sbSessionExpired() ? sbRefreshSession() : Promise.resolve(true);
+        return prep.then(function () {
+          return fetch(SUPABASE_URL + "/rest/v1/produtos?select=id", { headers: sbWriteHeaders() })
+            .then(function (r) { return r.ok ? r.json() : null; })
+            .then(function (prodRows) {
+              if (!prodRows) return "error";
+              return fetch(SUPABASE_URL + "/rest/v1/variantes?select=id", { headers: sbWriteHeaders() })
+                .then(function (r) { return r.ok ? r.json() : null; })
+                .then(function (varRows) {
+                  if (!varRows) return "error";
+                  var jobs = [];
+                  if (!prodRows.length) {
+                    var seen = {};
+                    var prods = [];
+                    PRODUCTS.forEach(function (p) {
+                      var pid = sbProdutoId(p);
+                      if (seen[pid]) return;
+                      seen[pid] = true;
+                      var foto = (typeof PRODUCT_PHOTOS !== "undefined" && PRODUCT_PHOTOS[p.id]) || ("assets/products/" + p.id + ".webp");
+                      prods.push({ id: pid, nome: p.name, categoria: p.cat, descricao: p.desc, foto: foto });
+                    });
+                    jobs.push(sbUpsert("produtos", prods));
+                  }
+                  if (!varRows.length) {
+                    jobs.push(sbUpsert("variantes", sbVariantRows(function (p) {
+                      return { price: p.basePrice !== undefined ? p.basePrice : p.price, stock: null, out: false };
+                    })));
+                  }
+                  if (!jobs.length) return "exists";
+                  return Promise.all(jobs).then(function (oks) {
+                    return oks.every(function (x) { return x; }) ? "seeded" : "error";
+                  });
+                });
+            })
+            .catch(function () { return "error"; });
+        });
       }
       function sbSignIn(email, password) {
         return fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
           method: "POST",
           headers: { apikey: SUPABASE_ANON_KEY, "Content-Type": "application/json" },
           body: JSON.stringify({ email: email, password: password })
-        }).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+        }).then(function (r) {
+          return r.json().catch(function () { return null; }).then(function (data) {
+            if (r.ok && data && data.access_token) return { ok: true, session: sbSessionFromAuth(data) };
+            return { ok: false, error: (data && (data.error_description || data.msg || data.message)) || "" };
+          });
+        }).catch(function () { return { ok: false, error: "", network: true }; });
       }
-      function invPersist() {
-        invSaveLocal();
-        if (supabaseConfigured()) sbPushInventory();
+      function sbSetPassword(password) {
+        if (!sbSession) return Promise.resolve(false);
+        return fetch(SUPABASE_URL + "/auth/v1/user", {
+          method: "PUT",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + sbSession.access_token, "Content-Type": "application/json" },
+          body: JSON.stringify({ password: password })
+        }).then(function (r) { return r.ok; }).catch(function () { return false; });
       }
+      function sbSignOut() {
+        if (!sbSession) { sbStoreSession(null); return Promise.resolve(); }
+        var token = sbSession.access_token;
+        sbStoreSession(null);
+        return fetch(SUPABASE_URL + "/auth/v1/logout", {
+          method: "POST",
+          headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + token }
+        }).catch(function () {});
+      }
+      function invPersist() { return sbPushInventory(); }
 
-      /* Aplica o que já estiver salvo: preços entram antes de montar os
-         grupos, então cards, pop-up, carrinho e WhatsApp já nascem certos. */
+      /* Os preços embutidos valem como ponto de partida (e como fallback
+         se o Supabase não responder); a leitura pública das variantes
+         entra assim que responde e redesenha o catálogo. */
       PRODUCTS.forEach(function (p) { p.basePrice = p.price; });
-      invLoadLocal();
+      sbRestoreSession();
       PRODUCTS.forEach(function (p) { p.price = invGet(p).price; });
       if (supabaseConfigured()) {
         sbFetchInventory().then(function (remote) {
@@ -2837,6 +2958,7 @@
       }
       document.getElementById("adminSave").addEventListener("click", function () {
         if (!adminDraft) return;
+        var btn = this;
         var invalid = PRODUCTS.some(function (p) {
           var d = adminDraft[p.id];
           return !d || typeof d.price !== "number" || isNaN(d.price) || d.price < 0;
@@ -2845,13 +2967,22 @@
           adminMsg("Confira os preços destacados antes de salvar.", true);
           return;
         }
-        inventory = JSON.parse(JSON.stringify(adminDraft));
-        invPersist();
-        applyInventoryToCatalog();
-        renderAdminList();
-        var now = new Date();
-        var hh = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-        adminMsg("Salvo às " + hh + " — catálogo atualizado" + (supabaseConfigured() ? " no Supabase." : " neste navegador (modo de teste)."), false);
+        var snapshot = JSON.parse(JSON.stringify(adminDraft));
+        btn.disabled = true;
+        adminMsg("Salvando no Supabase…", false);
+        inventory = snapshot;
+        invPersist().then(function (ok) {
+          btn.disabled = false;
+          if (!ok) {
+            adminMsg("Não foi possível salvar no Supabase. Confira a conexão e se a sua sessão ainda é válida, e tente de novo — nada foi alterado no site.", true);
+            return;
+          }
+          applyInventoryToCatalog();
+          renderAdminList();
+          var now = new Date();
+          var hh = String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+          adminMsg("Salvo às " + hh + " no Supabase — catálogo atualizado para todos os visitantes.", false);
+        });
       });
 
       var resetArmTimer = null;
@@ -2870,18 +3001,28 @@
         clearTimeout(resetArmTimer);
         btn.classList.remove("armed");
         btn.textContent = "Restaurar catálogo original";
+        btn.disabled = true;
+        adminMsg("Restaurando no Supabase…", false);
         inventory = {};
-        invClearLocal();
-        buildDraft();
-        applyInventoryToCatalog();
-        renderAdminList();
-        adminMsg("Catálogo original restaurado — preços e estoque de fábrica.", false);
+        invPersist().then(function (ok) {
+          btn.disabled = false;
+          if (!ok) {
+            adminMsg("Não foi possível restaurar no Supabase. Confira a conexão e tente de novo.", true);
+            sbFetchInventory().then(function (remote) { if (remote) { inventory = remote; buildDraft(); renderAdminList(); } });
+            return;
+          }
+          buildDraft();
+          applyInventoryToCatalog();
+          renderAdminList();
+          adminMsg("Catálogo original restaurado no Supabase — preços de fábrica e estoque sem controle.", false);
+        });
       });
 
       function showAdminLogin() {
         adminLoginView.hidden = false;
         adminPanelView.hidden = true;
         adminSavebar.hidden = true;
+        document.getElementById("adminSetPassForm").hidden = true;
       }
       function showAdminPanel() {
         adminLoginView.hidden = true;
@@ -2896,28 +3037,60 @@
         document.getElementById("admPass").value = "";
         document.getElementById("adminLoginErr").style.display = "none";
         showAdminPanel();
+        /* Primeira ligação: semeia as tabelas se estiverem vazias e
+           confere se a leitura pública do catálogo está respondendo. */
+        sbSeedIfEmpty().then(function (res) {
+          if (res === "seeded") {
+            sbFetchInventory().then(function (remote) { if (remote) { inventory = remote; buildDraft(); renderAdminList(); } });
+            adminMsg("Primeira ligação concluída: catálogo atual enviado ao Supabase (33 produtos, 38 tamanhos). Estoque vazio = sem controle, até você preencher.", false);
+          } else if (res === "error") {
+            adminMsg("Você entrou, mas o Supabase recusou a leitura/gravação das tabelas. Confira no projeto se as permissões (grants) e as políticas RLS das tabelas produtos e variantes estão aplicadas — leitura para anon e escrita para authenticated.", true);
+          }
+        });
       }
       document.getElementById("adminLoginForm").addEventListener("submit", function (e) {
         e.preventDefault();
         var err = document.getElementById("adminLoginErr");
-        function fail(msg) { err.textContent = msg; err.style.display = "block"; }
+        var btn = this.querySelector('button[type="submit"]');
+        function fail(msg) { err.textContent = msg; err.style.display = "block"; if (btn) btn.disabled = false; }
         var email = document.getElementById("admEmail").value.trim().toLowerCase();
         var pass = document.getElementById("admPass").value;
         err.style.display = "none";
-        if (email !== ADMIN_EMAIL) { fail("Este e-mail não é o do administrador. Para o teste, use " + ADMIN_EMAIL + "."); return; }
-        if (supabaseConfigured()) {
-          sbSignIn(email, pass).then(function (session) {
-            if (session && session.access_token) enterAdmin();
-            else fail("E-mail ou senha incorretos no Supabase.");
-          });
-          return;
-        }
-        if (!pass) { fail("Digite qualquer senha para entrar no modo de teste — a senha de verdade é criada quando o Supabase for ligado."); return; }
-        enterAdmin();
+        if (email !== ADMIN_EMAIL) { fail("Este e-mail não é o do administrador. Use " + ADMIN_EMAIL + "."); return; }
+        if (!pass) { fail("Digite a senha definida no Supabase."); return; }
+        if (btn) btn.disabled = true;
+        sbSignIn(email, pass).then(function (res) {
+          if (btn) btn.disabled = false;
+          if (res && res.ok) { sbStoreSession(res.session); enterAdmin(); return; }
+          if (res && res.network) { fail("Não foi possível falar com o Supabase agora. Confira a conexão e tente de novo."); return; }
+          fail("E-mail ou senha incorretos. Se você ainda não aceitou o convite enviado por e-mail, aceite-o primeiro para definir a sua senha.");
+        });
+      });
+      document.getElementById("adminSetPassForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var err = document.getElementById("adminSetPassErr");
+        var btn = this.querySelector('button[type="submit"]');
+        function fail(msg) { err.textContent = msg; err.style.display = "block"; if (btn) btn.disabled = false; }
+        var p1 = document.getElementById("admNewPass").value;
+        var p2 = document.getElementById("admNewPass2").value;
+        err.style.display = "none";
+        if (!p1 || p1.length < 6) { fail("A senha precisa de pelo menos 6 caracteres."); return; }
+        if (p1 !== p2) { fail("As senhas não conferem. Digite a mesma senha nos dois campos."); return; }
+        if (btn) btn.disabled = true;
+        sbSetPassword(p1).then(function (ok) {
+          if (btn) btn.disabled = false;
+          if (!ok) { fail("Não foi possível definir a senha. O link do convite pode ter expirado — peça um novo convite no Supabase."); return; }
+          sbNeedsPassword = false;
+          document.getElementById("adminSetPassForm").hidden = true;
+          document.getElementById("admNewPass").value = "";
+          document.getElementById("admNewPass2").value = "";
+          enterAdmin();
+        });
       });
       document.getElementById("adminLogout").addEventListener("click", function () {
         adminAuthed = false;
         adminDraft = null;
+        sbSignOut();
         showAdminLogin();
       });
 
@@ -2926,8 +3099,28 @@
         adminOverlay.classList.add("open");
         document.body.style.overflow = "hidden";
         overlayOpened("admin");
-        if (adminAuthed) showAdminPanel();
-        else { showAdminLogin(); document.getElementById("admEmail").focus(); }
+        if (sbNeedsPassword && sbSession) {
+          showAdminLogin();
+          document.getElementById("adminSetPassForm").hidden = false;
+          document.getElementById("admNewPass").focus();
+          return;
+        }
+        document.getElementById("adminSetPassForm").hidden = true;
+        if (sbSession && !sbSessionExpired()) { adminAuthed = true; showAdminPanel(); return; }
+        if (sbSession && sbSession.refresh_token) {
+          showAdminLogin();
+          sbRefreshSession().then(function (ok) {
+            if (ok) { adminAuthed = true; if (adminOverlay.classList.contains("open")) showAdminPanel(); }
+          });
+          return;
+        }
+        adminAuthed = false;
+        showAdminLogin();
+        document.getElementById("admEmail").focus();
+      }
+      /* Chegou pelo link do convite: abre o painel já na definição de senha. */
+      if (sbNeedsPassword && sbSession) {
+        setTimeout(function () { openAdmin(document.getElementById("openAdmin")); }, 350);
       }
       function closeAdminUI() {
         adminOverlay.classList.remove("open");
