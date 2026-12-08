@@ -98,6 +98,7 @@
       .hero-main{ animation:heroIn .8s cubic-bezier(.22,1,.36,1) both; }
       @keyframes heroIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
       @keyframes heroStep{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
+      @keyframes heroCtas{ from{ opacity:0; transform:translateY(22px); } to{ opacity:1; transform:none; } }
       .hero-main{ max-width:660px; }
       .hero-main h1, .hero-main .lead{ text-shadow:0 2px 26px rgba(0,0,0,.55); }
       .hero-tag{
@@ -198,8 +199,8 @@
         line-height:1.02; margin:0; letter-spacing:-.01em;
       }
       .sec-head h2 em{ font-style:italic; font-weight:600; color:var(--gold); }
-      /* Seções depois de "Os queridinhos da casa": destaque no laranja do site */
-      #catalogo .sec-head h2 em, #como-funciona .sec-head h2 em, #entrega .sec-head h2 em{ color:var(--ember); }
+      /* Títulos de seção (incl. "Os queridinhos da casa"): destaque no laranja do site */
+      #mais-vendidos .sec-head h2 em, #catalogo .sec-head h2 em, #como-funciona .sec-head h2 em, #entrega .sec-head h2 em{ color:var(--ember); }
       .sec-head p{ color:var(--muted); max-width:30rem; margin:6px 0 0; }
 
       /* ---------- product cards ---------- */
@@ -653,12 +654,12 @@
         /* Hero no celular: sai o degradê lateral pesado (que cobria o vídeo
            quase inteiro) e fica só um degradê leve embaixo, atrás do texto.
            A parte de cima da tela fica livre pro vídeo aparecer. */
-        .hero-in{ min-height:88svh; padding:92px 0 44px; }
+        .hero-in{ min-height:88svh; padding:92px 28px 44px; }
         .hero-media video{ object-position:center center; }
         .hero::after{
           background:
-            linear-gradient(0deg, rgba(11,9,8,.96) 0%, rgba(11,9,8,.74) 26%, rgba(11,9,8,.16) 52%, rgba(11,9,8,0) 68%),
-            linear-gradient(180deg, rgba(6,5,4,.18) 0%, rgba(6,5,4,0) 20%);
+            linear-gradient(180deg, rgba(6,5,4,.66) 0%, rgba(6,5,4,.34) 30%, rgba(6,5,4,0) 54%),
+            linear-gradient(0deg, rgba(11,9,8,.92) 0%, rgba(11,9,8,.5) 22%, rgba(11,9,8,0) 46%);
         }
         .deliv{ grid-template-columns:minmax(0, 1fr); }
         .deliv-card{ min-width:0; }
@@ -674,19 +675,32 @@
         .topbar-in{ height:58px; gap:10px; }
         .brand img{ height:42px; }
         .cart-btn{ margin-left:auto; padding:9px 12px; font-size:.85rem; min-height:42px; }
-        /* Hero compacta: texto enxuto embaixo e o vídeo livre na maior parte da tela.
-           Enquadramento central — o antigo 62% cortava o assunto do vídeo 16:9. */
-        .hero-in{ min-height:90svh; padding:84px 0 34px; }
-        .hero-media video{ object-position:center center; }
+        /* Hero no celular: texto no topo (título, depois o corpo), botões
+           presos na parte inferior e recuo lateral pro texto respirar. */
+        .hero-in{
+          min-height:92svh; padding:70px 26px 30px;
+          flex-direction:column; align-items:stretch; justify-content:flex-start;
+        }
+        /* Vídeo em faixa 16:9 no topo, sem corte lateral: o quadro inteiro
+           aparece (nada do zoom que o cover em tela cheia causava) e a
+           base da faixa dissolve no fundo escuro da hero. */
+        .hero-media{
+          bottom:auto; height:calc(100vw * 9 / 16);
+          -webkit-mask-image:linear-gradient(180deg, #000 calc(100% - 54px), transparent 100%);
+          mask-image:linear-gradient(180deg, #000 calc(100% - 54px), transparent 100%);
+        }
+        .hero-media video{ width:100%; height:100%; object-fit:cover; object-position:center; }
         .hero-tag{ display:none; }
+        .hero-main{ animation:none; display:flex; flex-direction:column; flex:1; width:100%; }
         /* Entrada em etapas só no mobile: o vídeo respira primeiro, depois o
-           título e, por fim, o texto e os botões. */
-        .hero-main{ animation:none; }
-        .hero-main h1{ animation:heroStep .7s cubic-bezier(.22,1,.36,1) .9s both; }
-        .hero-main .lead, .hero-main .hero-ctas{ animation:heroStep .7s cubic-bezier(.22,1,.36,1) 1.7s both; }
+           título no topo, o corpo do texto e, por último, os botões embaixo
+           com animação própria. */
+        .hero-main h1{ animation:heroStep .6s cubic-bezier(.22,1,.36,1) .5s both; }
+        .hero-main .lead{ animation:heroStep .6s cubic-bezier(.22,1,.36,1) 1.05s both; }
+        .hero-main .hero-ctas{ animation:heroCtas .6s cubic-bezier(.22,1,.36,1) 1.55s both; }
         h1{ font-size:clamp(2.55rem, 12.5vw, 3.05rem); margin-bottom:13px; }
         .hero p.lead{ font-size:.99rem; line-height:1.5; margin-bottom:20px; }
-        .hero-ctas{ margin-bottom:4px; gap:10px; }
+        .hero-ctas{ margin-top:auto; margin-bottom:0; gap:10px; }
         .hero-ctas .btn{ flex:1 1 140px; padding:12px 14px; font-size:.93rem; }
         /* Catálogo em 2 colunas reais, sem estourar a largura */
         .grid, .grid-top{ grid-template-columns:repeat(2, minmax(0, 1fr)); gap:11px; }
