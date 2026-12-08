@@ -539,7 +539,8 @@
       @keyframes overlayIn{ from{ background:rgba(5,4,3,0); } to{ background:rgba(5,4,3,.72); } }
       .pmodal{
         background:var(--bg-2); border:1px solid var(--line); border-radius:18px;
-        width:min(880px, 100%); max-height:92svh; overflow-y:auto; position:relative;
+        width:min(880px, 100%); height:min(620px, calc(100dvh - 36px)); max-height:calc(100dvh - 36px);
+        overflow:hidden; position:relative; display:flex; flex-direction:column;
       }
       .pmodal-overlay.open .pmodal{ animation:pmodalIn .38s cubic-bezier(.22,1,.36,1) both; }
       @keyframes pmodalIn{ from{ opacity:0; transform:translateY(18px) scale(.985); } to{ opacity:1; transform:none; } }
@@ -547,23 +548,26 @@
         position:absolute; top:12px; right:12px; z-index:3; background:rgba(11,9,8,.85); border:1px solid var(--line); color:var(--ink);
         width:42px; height:42px; border-radius:10px; font-size:1.05rem; line-height:1;
       }
-      .pmodal-grid{ display:grid; grid-template-columns:1fr 1fr; }
-      .pmodal-media{ background:linear-gradient(160deg,#f8f2e3 0%,#efe3cb 58%,#e3d0ab 100%); padding:18px; display:flex; flex-direction:column; gap:12px; }
-      .pmodal-media .main-photo{ width:100%; aspect-ratio:4/5; object-fit:cover; object-position:center; border-radius:12px; }
-      .pmodal-media .main-photo.cover{ object-fit:cover; }
-      .pmodal-thumbs{ display:flex; gap:8px; flex-wrap:wrap; }
+      .pmodal-grid{ display:grid; grid-template-columns:1fr 1fr; flex:1; min-height:0; }
+      .pmodal-media{ background:linear-gradient(160deg,#f8f2e3 0%,#efe3cb 58%,#e3d0ab 100%); padding:16px; display:flex; flex-direction:column; gap:10px; min-height:0; }
+      /* Foto sempre inteira no pop-up: contain, sem corte em nenhuma tela.
+         A área da foto é flexível (encolhe em telas baixas) pra o pop-up
+         caber na tela sem rolagem. */
+      .pmodal-media .main-photo{ flex:1 1 auto; min-height:0; width:100%; height:100%; object-fit:contain; object-position:center; border-radius:12px; }
+      .pmodal-media .main-photo.cover{ object-fit:contain; }
+      .pmodal-thumbs{ display:flex; gap:8px; flex-wrap:wrap; flex:none; }
       .pmodal-thumbs button{
         width:62px; height:62px; border-radius:9px; overflow:hidden; padding:0; border:2px solid transparent;
         background:var(--paper); min-height:62px;
       }
       .pmodal-thumbs button.on{ border-color:var(--ember); }
-      .pmodal-thumbs img{ width:100%; height:100%; object-fit:cover; }
-      .pmodal-body{ padding:28px 28px 30px; display:flex; flex-direction:column; }
+      .pmodal-thumbs img{ width:100%; height:100%; object-fit:contain; }
+      .pmodal-body{ padding:24px 26px 26px; display:flex; flex-direction:column; min-height:0; overflow:hidden; }
       .pmodal-body .card-cat{ font-size:.7rem; }
-      .pmodal-body h2{ font-family:var(--serif); font-weight:900; font-size:2rem; line-height:1.05; margin:4px 0 10px; }
-      .pmodal-desc{ color:var(--ink-dim); font-size:.97rem; margin:0 0 20px; }
+      .pmodal-body h2{ font-family:var(--serif); font-weight:900; font-size:1.85rem; line-height:1.05; margin:4px 0 8px; }
+      .pmodal-desc{ color:var(--ink-dim); font-size:.95rem; line-height:1.5; margin:0 0 16px; }
       .opt-label{ font-size:.76rem; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-dim); margin:0 0 9px; }
-      .size-opts{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
+      .size-opts{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:16px; }
       .size-opt{
         border:1px solid var(--line); background:var(--panel); color:var(--ink-dim); border-radius:11px;
         padding:10px 14px; min-height:52px; text-align:left; display:flex; flex-direction:column; gap:1px;
@@ -573,8 +577,8 @@
       .size-opt span{ font-size:.82rem; font-weight:700; color:var(--gold); }
       .size-opt:hover{ border-color:var(--muted); }
       .size-opt.on{ border-color:var(--ember); background:rgba(232,98,44,.1); }
-      .pmodal-buy{ margin-top:auto; border-top:1px solid var(--line-soft); padding-top:18px; }
-      .pmodal-price-row{ display:flex; align-items:baseline; gap:10px; margin-bottom:14px; }
+      .pmodal-buy{ margin-top:auto; border-top:1px solid var(--line-soft); padding-top:14px; }
+      .pmodal-price-row{ display:flex; align-items:baseline; gap:10px; margin-bottom:12px; }
       .pmodal-price-row .pmodal-price{ font-family:var(--serif); font-weight:900; font-size:1.55rem; line-height:1; color:var(--ink); }
       .pmodal-price-row span:not(.pmodal-price){ color:var(--muted); font-size:.86rem; font-weight:600; }
       .pmodal-add-row{ display:flex; gap:8px; }
@@ -587,23 +591,32 @@
       .pmodal-add:active{ transform:scale(.97); }
       .pmodal-add.added{ background:var(--wa); }
       .pmodal-note{ color:var(--muted); font-size:.82rem; margin:12px 0 0; }
+      @media (min-width: 701px) and (max-height: 600px){
+        /* Desktop com tela baixa: enxuta o corpo pra compra continuar visível sem rolar */
+        .pmodal-body{ padding:18px 22px 20px; }
+        .pmodal-body h2{ font-size:1.6rem; }
+        .pmodal-desc{ margin-bottom:12px; }
+        .size-opts{ margin-bottom:12px; }
+        .pmodal-note{ display:none; }
+      }
       @media (max-width: 700px){
-        /* Pop-up compacto no celular: cabe em 1 tela, sem rolagem.
-           Foto baixa em faixa, textos e botões enxutos. */
+        /* Pop-up no celular: ocupa a tela (quase) toda, sem rolagem.
+           A área da foto é flexível — encolhe o que precisar — e a foto
+           aparece inteira (contain); textos e botões enxutos embaixo. */
         .pmodal-overlay{ padding:0; align-items:flex-end; }
         .pmodal{
           border-radius:18px 18px 0 0; width:100%;
-          max-height:calc(100dvh - 10px); overflow-y:auto; overscroll-behavior:contain;
+          height:calc(100dvh - 8px); max-height:calc(100dvh - 8px); overflow:hidden;
         }
         .pmodal-grid{ display:flex; flex-direction:column; }
-        .pmodal-media{ padding:10px 12px 0; gap:8px; }
+        .pmodal-media{ flex:1 1 auto; min-height:0; padding:12px 12px 8px; gap:8px; }
         .pmodal-media .main-photo{
-          width:100%; height:172px; aspect-ratio:auto; object-fit:cover; object-position:center;
+          flex:1 1 auto; min-height:0; width:100%; height:100%; aspect-ratio:auto; object-fit:contain; object-position:center;
           border-radius:11px;
         }
         .pmodal-thumbs{ gap:6px; }
         .pmodal-thumbs button{ width:44px; height:44px; min-height:44px; border-radius:8px; }
-        .pmodal-body{ padding:12px 16px calc(16px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .pmodal-body{ flex:none; padding:12px 16px calc(14px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
         .pmodal-body .card-cat{ font-size:.64rem; }
         .pmodal-body h2{ font-size:1.42rem; margin:2px 0 6px; }
         .pmodal-desc{ font-size:.88rem; line-height:1.45; margin:0 0 12px; }
@@ -621,9 +634,10 @@
         .pmodal-close{ top:10px; right:10px; width:38px; height:38px; }
       }
       @media (max-width: 700px) and (max-height: 700px){
-        /* Telas baixas (celulares menores): foto ainda mais baixa pra continuar cabendo */
-        .pmodal-media .main-photo{ height:128px; }
-        .pmodal-desc{ margin-bottom:9px; }
+        /* Telas baixas (celulares menores): textos mais enxutos — quem encolhe
+           é a área da foto (flex), e ela continua inteira via contain */
+        .pmodal-body h2{ font-size:1.3rem; }
+        .pmodal-desc{ font-size:.84rem; margin-bottom:9px; }
         .size-opts{ margin-bottom:9px; }
       }
 
