@@ -97,6 +97,7 @@
       }
       .hero-main{ animation:heroIn .8s cubic-bezier(.22,1,.36,1) both; }
       @keyframes heroIn{ from{ opacity:0; transform:translateY(16px); } to{ opacity:1; transform:none; } }
+      @keyframes heroStep{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
       .hero-main{ max-width:660px; }
       .hero-main h1, .hero-main .lead{ text-shadow:0 2px 26px rgba(0,0,0,.55); }
       .hero-tag{
@@ -174,7 +175,7 @@
         .ticker-track{ animation:none; }
         html{ scroll-behavior:auto; }
         .hero-media video{ display:none; }
-        *, *::before, *::after{ animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+        *, *::before, *::after{ animation-duration:.01ms !important; animation-delay:0s !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
         .card:hover, .btn:hover, .cart-btn:hover, .step:hover, .deliv-card:hover{ transform:none !important; }
       }
 
@@ -675,7 +676,12 @@
            Enquadramento central — o antigo 62% cortava o assunto do vídeo 16:9. */
         .hero-in{ min-height:90svh; padding:84px 0 34px; }
         .hero-media video{ object-position:center center; }
-        .hero-tag{ margin-bottom:15px; padding:7px 12px; font-size:.66rem; }
+        .hero-tag{ display:none; }
+        /* Entrada em etapas só no mobile: o vídeo respira primeiro, depois o
+           título e, por fim, o texto e os botões. */
+        .hero-main{ animation:none; }
+        .hero-main h1{ animation:heroStep .7s cubic-bezier(.22,1,.36,1) .9s both; }
+        .hero-main .lead, .hero-main .hero-ctas{ animation:heroStep .7s cubic-bezier(.22,1,.36,1) 1.7s both; }
         h1{ font-size:clamp(2.55rem, 12.5vw, 3.05rem); margin-bottom:13px; }
         .hero p.lead{ font-size:.99rem; line-height:1.5; margin-bottom:20px; }
         .hero-ctas{ margin-bottom:4px; gap:10px; }
@@ -942,8 +948,7 @@
             <h4>Legal e segurança</h4>
             <button type="button" class="foot-legal-link" data-legal="termos">Termos de Uso</button><br />
             <button type="button" class="foot-legal-link" data-legal="privacidade">Política de Privacidade</button><br />
-            <button type="button" class="foot-legal-link" data-legal="seguranca">Segurança</button><br />
-            <button type="button" class="foot-legal-link" data-legal="privacidade" aria-label="Privacidade: abrir a Política de Privacidade">Privacidade: e-mail</button>
+            <button type="button" class="foot-legal-link" data-legal="seguranca">Segurança</button>
           </div>
         </div>
         <div class="foot-base">
