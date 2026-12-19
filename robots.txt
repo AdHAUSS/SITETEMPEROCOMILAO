@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://temperocomilao.com.br/sitemap.xml
