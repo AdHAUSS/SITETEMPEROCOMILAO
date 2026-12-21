@@ -5,6 +5,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
     <meta name="description" content="Tempero Comilão — temperos, especiarias e a linha premium de sal de parrilha de Januária, MG. Monte seu pedido e finalize pelo WhatsApp." />
+    <link rel="icon" href="data:," />
+    <title>Tempero Comilão — Temperos de Januária, MG</title>
     <link rel="canonical" href="https://temperocomilao.com.br/" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Tempero Comilão" />
@@ -15,8 +17,7 @@
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="data:," />
-    <title>Tempero Comilão — Temperos de Januária, MG</title>
+
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,400;1,9..144,600;1,9..144,900&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -475,9 +476,52 @@
       .sug-add:hover{ background:var(--ember); color:#fff; transform:translateY(-1px); }
 
       .totals{ margin-top:22px; border-top:1px solid var(--line); padding-top:16px; }
-      .totals .row{ display:flex; justify-content:space-between; font-size:.95rem; color:var(--ink-dim); padding:3px 0; }
+      .totals .row{ display:flex; justify-content:space-between; gap:14px; font-size:.95rem; color:var(--ink-dim); padding:3px 0; }
       .totals .row.grand{ font-size:1.15rem; color:var(--ink); font-weight:800; padding-top:8px; }
       .totals .row.grand b{ font-family:var(--serif); font-size:1.5rem; }
+      .totals .row.discount{ color:#8fd6a8; font-weight:700; }
+      .totals .row.discount span:last-child{ white-space:nowrap; }
+
+      /* ---------- cupom de desconto ---------- */
+      .coupon{
+        border:1.5px dashed rgba(217,164,65,.55); border-radius:12px;
+        background:rgba(217,164,65,.06); padding:14px; margin-bottom:14px;
+      }
+      .coupon label{
+        display:block; font-size:.8rem; font-weight:700; letter-spacing:.08em;
+        text-transform:uppercase; color:var(--ink-dim); margin-bottom:8px;
+      }
+      .coupon-row{ display:flex; gap:8px; }
+      .coupon-row input{
+        flex:1; min-width:0; background:var(--panel); border:1px solid var(--line); border-radius:10px;
+        color:var(--ink); font-size:1rem; font-weight:700; letter-spacing:.06em; text-transform:uppercase;
+        padding:12px 14px; min-height:48px; outline:none;
+      }
+      .coupon-row input:focus{ border-color:var(--gold); }
+      .coupon-row input::placeholder{ color:var(--muted); font-weight:500; letter-spacing:0; text-transform:none; }
+      .coupon-row button{
+        background:var(--ember); color:#fff; border:0; border-radius:10px; font-weight:800;
+        font-size:.95rem; padding:0 18px; min-height:48px; flex:none;
+        transition:background .15s ease, transform .1s ease;
+      }
+      .coupon-row button:hover{ background:var(--ember-dark); }
+      .coupon-row button:active{ transform:scale(.97); }
+      .coupon-applied{
+        display:flex; align-items:center; justify-content:space-between; gap:12px;
+        background:rgba(31,170,85,.12); border:1px solid rgba(31,170,85,.45);
+        border-radius:10px; padding:10px 12px; font-size:.93rem; color:#bfe9cf;
+      }
+      .coupon-applied[hidden]{ display:none; }
+      .coupon-applied b{ color:var(--ink); letter-spacing:.05em; }
+      .coupon-applied button{
+        background:none; border:0; color:#f0926b; font-weight:700; font-size:.85rem;
+        padding:6px 4px; min-height:2.25rem; text-decoration:underline; flex:none;
+      }
+      .coupon-msg{ font-size:.86rem; margin:8px 0 0; line-height:1.45; display:none; }
+      .coupon-msg.show{ display:block; }
+      .coupon-msg.ok{ color:#8fd6a8; }
+      .coupon-msg.err{ color:#f0926b; }
+      .coupon-msg.info{ color:var(--muted); }
 
       .checkout{ margin-top:26px; }
       .checkout h3{ font-family:var(--serif); font-weight:900; font-size:1.3rem; margin:0 0 4px; }
@@ -1163,7 +1207,20 @@
         </div>
 
         <div class="totals" id="totalsBox" style="display:none">
+          <div class="coupon">
+            <label for="couponInput">Cupom de desconto</label>
+            <div class="coupon-row" id="couponFormRow">
+              <input type="text" id="couponInput" placeholder="Digite seu cupom" autocomplete="off" autocapitalize="characters" spellcheck="false" aria-describedby="couponMsg" />
+              <button type="button" id="couponApply">Aplicar</button>
+            </div>
+            <div class="coupon-applied" id="couponApplied" hidden>
+              <span><b id="couponAppliedCode">COMILAO10</b> aplicado — 10% OFF</span>
+              <button type="button" id="couponRemove">Remover</button>
+            </div>
+            <p class="coupon-msg" id="couponMsg" role="status" aria-live="polite"></p>
+          </div>
           <div class="row"><span>Subtotal</span><span id="subTotal">R$ 0,00</span></div>
+          <div class="row discount" id="discountRow" style="display:none"><span>Desconto (<span id="discountCode">COMILAO10</span> · 10%)</span><span id="discountValue">− R$ 0,00</span></div>
           <div class="row"><span>Frete</span><span id="shipLabel">a combinar no WhatsApp</span></div>
           <div class="row grand"><span>Total</span><b id="grandTotal">R$ 0,00</b></div>
         </div>
@@ -2312,6 +2369,61 @@
       function cartTotalQty() { return cartIds().reduce(function (s, id) { return s + cart[id]; }, 0); }
       function cartSubtotal() { return cartIds().reduce(function (s, id) { return s + BY_ID[id].price * cart[id]; }, 0); }
 
+      /* ---------- cupom de desconto ---------- */
+      /* Cupom da arte que acompanha os pedidos: 10% sobre o subtotal dos
+         produtos (o frete, combinado no WhatsApp, não entra no desconto). */
+      var COUPONS = { "COMILAO10": 0.10 };
+      var appliedCoupon = null;
+      function couponDiscount() {
+        if (!appliedCoupon) return 0;
+        return Math.round(cartSubtotal() * COUPONS[appliedCoupon] * 100) / 100;
+      }
+      function cartTotal() {
+        return Math.round((cartSubtotal() - couponDiscount()) * 100) / 100;
+      }
+      function couponMsg(text, kind) {
+        var m = document.getElementById("couponMsg");
+        m.textContent = text;
+        m.className = "coupon-msg show " + kind;
+      }
+      function applyCoupon() {
+        var input = document.getElementById("couponInput");
+        var code = input.value.replace(/\s+/g, "").toUpperCase();
+        if (!code) {
+          couponMsg("Digite um cupom para aplicar o desconto.", "err");
+          input.focus();
+          return;
+        }
+        if (!COUPONS.hasOwnProperty(code)) {
+          couponMsg("Cupom inválido. Confira o código e tente novamente — o total não foi alterado.", "err");
+          input.focus();
+          input.select();
+          return;
+        }
+        appliedCoupon = code;
+        document.getElementById("couponAppliedCode").textContent = code;
+        document.getElementById("couponFormRow").style.display = "none";
+        document.getElementById("couponApplied").hidden = false;
+        couponMsg("Cupom aplicado: 10% de desconto sobre os produtos.", "ok");
+        renderCart();
+        document.getElementById("couponRemove").focus();
+      }
+      function removeCoupon() {
+        appliedCoupon = null;
+        var input = document.getElementById("couponInput");
+        input.value = "";
+        document.getElementById("couponFormRow").style.display = "";
+        document.getElementById("couponApplied").hidden = true;
+        couponMsg("Cupom removido.", "info");
+        renderCart();
+        input.focus();
+      }
+      document.getElementById("couponApply").addEventListener("click", applyCoupon);
+      document.getElementById("couponRemove").addEventListener("click", removeCoupon);
+      document.getElementById("couponInput").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") { e.preventDefault(); applyCoupon(); }
+      });
+
       function addToCart(id, qty) {
         var p = BY_ID[id];
         if (!p) return;
@@ -2456,7 +2568,15 @@
         totalsBox.style.display = "block";
         form.style.display = "block";
         document.getElementById("subTotal").textContent = fmt(cartSubtotal());
-        document.getElementById("grandTotal").textContent = fmt(cartSubtotal());
+        var discountRow = document.getElementById("discountRow");
+        if (appliedCoupon) {
+          document.getElementById("discountCode").textContent = appliedCoupon;
+          document.getElementById("discountValue").textContent = "− " + fmt(couponDiscount());
+          discountRow.style.display = "";
+        } else {
+          discountRow.style.display = "none";
+        }
+        document.getElementById("grandTotal").textContent = fmt(cartTotal());
         updateShipLabel();
       }
 
@@ -2797,8 +2917,12 @@
         });
         lines.push("");
         lines.push("*Subtotal:* " + fmt(cartSubtotal()));
+        if (appliedCoupon) {
+          lines.push("*Cupom:* " + appliedCoupon + " (10% OFF)");
+          lines.push("*Desconto:* − " + fmt(couponDiscount()));
+        }
         lines.push("*Frete:* " + (delivery === "Retirada na loja" ? "retirada na loja, sem custo" : "a calcular"));
-        lines.push("*Total (sem frete):* " + fmt(cartSubtotal()));
+        lines.push("*Total (sem frete):* " + fmt(cartTotal()));
         lines.push("");
         lines.push("*Nome:* " + name);
         if (phone) lines.push("*Telefone:* " + phone);
